@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { siteConfig } from "@/config/site";
+import { fieldClass, textareaClass } from "@/lib/form";
 import { contactSchema, type ContactFormValues } from "../home.schema";
 
 // No contact API yet: after validation the message opens in the visitor's email app
@@ -38,7 +39,7 @@ export const ContactForm = () => {
           <Label htmlFor="contact-name" className="cs_form_label">
             Your name
           </Label>
-          <Input id="contact-name" autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />
+          <Input id="contact-name" className={fieldClass} autoComplete="name" aria-invalid={!!errors.name} {...register("name")} />
           {errors.name && <p className="cs_form_error">{errors.name.message}</p>}
         </div>
         <div>
@@ -49,6 +50,7 @@ export const ContactForm = () => {
             id="contact-email"
             type="email"
             autoComplete="email"
+            className={fieldClass}
             aria-invalid={!!errors.email}
             {...register("email")}
           />
@@ -60,7 +62,7 @@ export const ContactForm = () => {
         <Label htmlFor="contact-subject" className="cs_form_label">
           Subject
         </Label>
-        <Input id="contact-subject" aria-invalid={!!errors.subject} {...register("subject")} />
+        <Input id="contact-subject" className={fieldClass} aria-invalid={!!errors.subject} {...register("subject")} />
         {errors.subject && <p className="cs_form_error">{errors.subject.message}</p>}
       </div>
 
@@ -68,7 +70,7 @@ export const ContactForm = () => {
         <Label htmlFor="contact-message" className="cs_form_label">
           Message
         </Label>
-        <Textarea id="contact-message" rows={5} aria-invalid={!!errors.message} {...register("message")} />
+        <Textarea id="contact-message" rows={5} className={textareaClass} aria-invalid={!!errors.message} {...register("message")} />
         {errors.message && <p className="cs_form_error">{errors.message.message}</p>}
       </div>
 

@@ -1,0 +1,5 @@
+// One size for every form control on the site (inputs, selects, textareas).
+// Passed through className so it overrides the shadcn defaults via tailwind-merge.
+export const fieldClass = "h-11 w-full rounded-xl bg-(--cs_card_color) px-3.5 text-sm";
+
+export const textareaClass = "min-h-32 w-full rounded-xl bg-(--cs_card_color) px-3.5 py-3 text-sm";

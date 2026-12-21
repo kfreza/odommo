@@ -1,0 +1,36 @@
+"use client";
+
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { BLOOD_GROUPS, type BloodGroup } from "@/constants";
+import { fieldClass } from "@/lib/form";
+
+type BloodGroupSelectProps = {
+  id?: string;
+  value?: string;
+  onChange: (value: BloodGroup) => void;
+  invalid?: boolean;
+  placeholder?: string;
+};
+
+export const BloodGroupSelect = ({
+  id,
+  value,
+  onChange,
+  invalid,
+  placeholder = "Select blood group",
+}: BloodGroupSelectProps) => {
+  return (
+    <Select value={value || undefined} onValueChange={(next) => onChange(next as BloodGroup)}>
+      <SelectTrigger id={id} className={fieldClass} aria-invalid={invalid}>
+        <SelectValue placeholder={placeholder} />
+      </SelectTrigger>
+      <SelectContent>
+        {BLOOD_GROUPS.map((group) => (
+          <SelectItem key={group} value={group}>
+            {group}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+};

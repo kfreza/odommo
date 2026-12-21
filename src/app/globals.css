@@ -251,6 +251,14 @@
     @apply inline-flex size-9 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-(--cs_primary_color);
   }
 
+  /* Auth pages */
+  .cs_auth_panel {
+    @apply relative hidden flex-col justify-center overflow-hidden bg-(--cs_primary_color) p-10 lg:flex;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgb(255 255 255 / 0.14), transparent 40%),
+      radial-gradient(circle at 90% 95%, rgb(0 0 0 / 0.18), transparent 45%);
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }
