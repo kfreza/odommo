@@ -213,6 +213,23 @@
     @apply absolute top-5 right-6 font-heading text-4xl font-bold text-red-100;
   }
 
+  /* Blood compatibility */
+  .cs_group_btn {
+    @apply min-w-16 rounded-xl border border-(--cs_border_color) bg-(--cs_body_bg) px-4 py-2.5 font-heading text-base font-bold text-(--cs_heading_color) transition-all hover:border-(--cs_primary_color) hover:text-(--cs_primary_color) focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none;
+  }
+
+  .cs_group_btn_active {
+    @apply border-(--cs_primary_color) bg-(--cs_primary_color) text-(--cs_primary_text_color) shadow-md shadow-red-700/25 hover:text-(--cs_primary_text_color);
+  }
+
+  .cs_compat_chip {
+    @apply rounded-lg border border-dashed border-(--cs_border_color) py-2 text-center text-sm font-semibold text-slate-400 line-through decoration-slate-300;
+  }
+
+  .cs_compat_chip_match {
+    @apply border-solid border-(--cs_primary_color) bg-(--cs_accent_color) text-(--cs_accent_text_color) no-underline;
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }
