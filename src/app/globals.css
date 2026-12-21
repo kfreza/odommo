@@ -162,6 +162,23 @@
     @apply bg-(--cs_accent_color) text-(--cs_accent_text_color) hover:bg-red-200;
   }
 
+  .cs_icon_btn {
+    @apply inline-flex size-10 items-center justify-center rounded-xl border border-(--cs_border_color) bg-(--cs_card_color) text-(--cs_heading_color) transition-colors hover:border-(--cs_primary_color) hover:text-(--cs_primary_color);
+  }
+
+  /* Navbar */
+  .cs_site_header {
+    @apply sticky top-0 z-40 border-b border-(--cs_border_color) bg-(--cs_body_bg)/85 backdrop-blur-md;
+  }
+
+  .cs_nav_link {
+    @apply rounded-lg px-4 py-2 text-sm font-medium text-(--cs_body_color) transition-colors hover:bg-(--cs_accent_color) hover:text-(--cs_accent_text_color);
+  }
+
+  .cs_nav_link_active {
+    @apply bg-(--cs_accent_color) text-(--cs_accent_text_color);
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }

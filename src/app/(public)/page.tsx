@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HeartPulse, Search } from "lucide-react";
-import { Logo } from "@/components/shared/Logo";
 import { siteConfig } from "@/config/site";
 import { BLOOD_GROUPS } from "@/constants";
 
@@ -9,7 +8,6 @@ const HomePage = () => {
   return (
     <section className="cs_section flex flex-1 items-center">
       <div className="cs_container text-center">
-        <Logo className="mb-8" />
         <div>
           <span className="cs_section_eyebrow">
             <HeartPulse className="size-3.5" /> {siteConfig.tagline}
