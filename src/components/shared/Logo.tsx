@@ -5,10 +5,12 @@ import { cn } from "@/lib/utils";
 type LogoProps = {
   href?: string;
   className?: string;
+  // "light" is for dark backgrounds such as the footer
+  variant?: "dark" | "light";
 };
 
 // Blood drop with a pulse line + wordmark
-export const Logo = ({ href = "/", className }: LogoProps) => {
+export const Logo = ({ href = "/", className, variant = "dark" }: LogoProps) => {
   return (
     <Link href={href} className={cn("inline-flex items-center gap-2", className)} aria-label={`${siteConfig.name} home`}>
       <svg viewBox="0 0 32 32" className="size-9 shrink-0" aria-hidden="true">
@@ -25,8 +27,13 @@ export const Logo = ({ href = "/", className }: LogoProps) => {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="font-heading text-2xl font-bold tracking-tight text-(--cs_heading_color)">
-        Odo<span className="text-(--cs_primary_color)">mmo</span>
+      <span
+        className={cn(
+          "font-heading text-2xl font-bold tracking-tight",
+          variant === "light" ? "text-white" : "text-(--cs_heading_color)",
+        )}
+      >
+        Odo<span className={variant === "light" ? "text-red-400" : "text-(--cs_primary_color)"}>mmo</span>
       </span>
     </Link>
   );

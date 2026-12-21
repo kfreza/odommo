@@ -230,6 +230,27 @@
     @apply border-solid border-(--cs_primary_color) bg-(--cs_accent_color) text-(--cs_accent_text_color) no-underline;
   }
 
+  /* Footer */
+  .cs_site_footer {
+    @apply mt-auto bg-(--cs_heading_color) pt-14 text-slate-300;
+  }
+
+  .cs_footer_cta {
+    @apply flex flex-col items-start justify-between gap-6 rounded-3xl bg-(--cs_primary_color) px-6 py-8 shadow-xl shadow-black/20 sm:px-10 md:flex-row md:items-center;
+  }
+
+  .cs_footer_title {
+    @apply font-heading text-sm font-semibold tracking-wide text-white uppercase;
+  }
+
+  .cs_footer_link {
+    @apply text-sm text-slate-300 transition-colors hover:text-white;
+  }
+
+  .cs_social_link {
+    @apply inline-flex size-9 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-(--cs_primary_color);
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }

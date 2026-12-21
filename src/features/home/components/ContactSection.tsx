@@ -1,15 +1,10 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { siteConfig } from "@/config/site";
+import { toTelHref } from "@/lib/format";
 import { ContactForm } from "./ContactForm";
 
 const { phone, email, address, hours } = siteConfig.contact;
-
-// "+880 1700-000000" → "+8801700000000" (a tel: link needs only "+" and digits)
-const toTelHref = (value: string) => {
-  const digits = [...value].filter((char) => char === "+" || (char >= "0" && char <= "9")).join("");
-  return `tel:${digits}`;
-};
 
 const contactItems = [
   { icon: Phone, label: "Call us", value: phone, href: toTelHref(phone) },

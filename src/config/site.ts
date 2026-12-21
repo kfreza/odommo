@@ -10,4 +10,11 @@ export const siteConfig = {
     address: "Shahbag, Dhaka 1000, Bangladesh",
     hours: "Every day, 8 AM to 10 PM",
   },
+  // Replace with the real profile links before deploying
+  socials: {
+    facebook: "https://www.facebook.com/",
+    x: "https://x.com/",
+    instagram: "https://www.instagram.com/",
+    youtube: "https://www.youtube.com/",
+  },
 } as const;
