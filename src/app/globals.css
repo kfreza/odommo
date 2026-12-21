@@ -259,6 +259,12 @@
       radial-gradient(circle at 90% 95%, rgb(0 0 0 / 0.18), transparent 45%);
   }
 
+  /* Page loader */
+  .cs_loader_drop {
+    animation: cs_drop_pulse 1.2s ease-in-out infinite;
+    transform-origin: center bottom;
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }
@@ -277,5 +283,24 @@
 
   .cs_form_error {
     @apply mt-1 text-xs font-medium text-destructive;
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes cs_drop_pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs_loader_drop {
+    animation: none;
   }
 }
