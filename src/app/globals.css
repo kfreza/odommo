@@ -179,6 +179,40 @@
     @apply bg-(--cs_accent_color) text-(--cs_accent_text_color);
   }
 
+  /* Hero */
+  .cs_hero {
+    @apply relative overflow-hidden py-16 md:py-24 lg:py-28;
+  }
+
+  .cs_hero_title {
+    @apply mt-2 font-heading text-4xl leading-tight font-bold tracking-tight text-(--cs_heading_color) sm:text-5xl xl:text-6xl;
+  }
+
+  .cs_hero_glow {
+    @apply absolute inset-6 -z-10 rounded-[3rem] bg-linear-to-br from-red-200 via-rose-100 to-transparent blur-2xl;
+  }
+
+  .cs_hero_card {
+    @apply rounded-3xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 pb-14 shadow-xl shadow-red-900/5 sm:p-8 sm:pb-16;
+  }
+
+  .cs_hero_badge {
+    @apply absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) px-4 py-3 shadow-lg sm:-left-8;
+  }
+
+  .cs_feature_icon {
+    @apply inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-(--cs_accent_color) text-(--cs_primary_color);
+  }
+
+  /* How it works */
+  .cs_step {
+    @apply relative flex h-full flex-col rounded-2xl border border-dashed border-red-200 bg-(--cs_card_color) p-6;
+  }
+
+  .cs_step_number {
+    @apply absolute top-5 right-6 font-heading text-4xl font-bold text-red-100;
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }
