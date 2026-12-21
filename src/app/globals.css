@@ -265,6 +265,23 @@
     transform-origin: center bottom;
   }
 
+  /* Dashboard */
+  .cs_dash_sidebar {
+    @apply fixed inset-y-0 left-0 z-40 hidden w-72 border-r border-(--cs_border_color) bg-(--cs_card_color) lg:block;
+  }
+
+  .cs_dash_link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-(--cs_body_color) transition-colors hover:bg-(--cs_muted_bg) hover:text-(--cs_heading_color);
+  }
+
+  .cs_dash_link_active {
+    @apply bg-(--cs_primary_color) text-(--cs_primary_text_color) shadow-md shadow-red-700/20 hover:bg-(--cs_primary_hover_color) hover:text-(--cs_primary_text_color);
+  }
+
+  .cs_role_badge {
+    @apply shrink-0 rounded-full bg-(--cs_accent_color) px-2.5 py-0.5 text-xs font-semibold text-(--cs_accent_text_color);
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }
