@@ -16,7 +16,12 @@ type LocationSelectsProps = {
   upazilaError?: string;
   districtLabel?: string;
   upazilaLabel?: string;
+  // When set, the upazila list starts with this option and choosing it sends "" (any upazila)
+  anyUpazilaLabel?: string;
 };
+
+// Radix Select cannot use "" as an item value, so "any" gets its own value
+const ANY_UPAZILA = "__any__";
 
 // District → upazila pair. Picking a new district clears the upazila (the parent does that in onDistrictChange).
 export const LocationSelects = ({
@@ -29,8 +34,11 @@ export const LocationSelects = ({
   upazilaError,
   districtLabel = "District",
   upazilaLabel = "Upazila",
+  anyUpazilaLabel,
 }: LocationSelectsProps) => {
   const upazilas = useMemo(() => getUpazilasByDistrict(district), [district]);
+
+  const upazilaPlaceholder = !district ? "Select a district first" : (anyUpazilaLabel ?? "Select upazila");
 
   return (
     <>
@@ -58,11 +66,18 @@ export const LocationSelects = ({
           {upazilaLabel}
         </Label>
         {/* key resets the Select when the district changes */}
-        <Select key={district} value={upazila || undefined} onValueChange={onUpazilaChange} disabled={!district}>
+        <Select
+          key={district}
+          // With an "any" option the select stays controlled: "" shows as that option
+          value={upazila || (anyUpazilaLabel && district ? ANY_UPAZILA : undefined)}
+          onValueChange={(value) => onUpazilaChange(value === ANY_UPAZILA ? "" : value)}
+          disabled={!district}
+        >
           <SelectTrigger id={`${idPrefix}-upazila`} className={fieldClass} aria-invalid={!!upazilaError}>
-            <SelectValue placeholder={district ? "Select upazila" : "Select a district first"} />
+            <SelectValue placeholder={upazilaPlaceholder} />
           </SelectTrigger>
           <SelectContent className="max-h-72">
+            {anyUpazilaLabel && <SelectItem value={ANY_UPAZILA}>{anyUpazilaLabel}</SelectItem>}
             {upazilas.map((item) => (
               <SelectItem key={item.id} value={item.name}>
                 {item.name}
