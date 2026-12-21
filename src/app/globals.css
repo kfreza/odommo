@@ -1,26 +1,184 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Odommo design tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cs_primary_color: #b91c1c;
+  --cs_primary_hover_color: #991b1b;
+  --cs_primary_text_color: #ffffff;
+  --cs_accent_color: #fee2e2;
+  --cs_accent_text_color: #991b1b;
+  --cs_body_bg: #faf7f5;
+  --cs_card_color: #ffffff;
+  --cs_muted_bg: #f3ece8;
+  --cs_heading_color: #1e293b;
+  --cs_body_color: #475569;
+  --cs_border_color: #ede4e0;
+  --cs_success_color: #15803d;
+  --cs_warning_color: #b45309;
+  --cs_info_color: #1d4ed8;
+
+  /* shadcn tokens mapped to the Odommo palette */
+  --background: var(--cs_body_bg);
+  --foreground: var(--cs_heading_color);
+  --card: var(--cs_card_color);
+  --card-foreground: var(--cs_heading_color);
+  --popover: var(--cs_card_color);
+  --popover-foreground: var(--cs_heading_color);
+  --primary: var(--cs_primary_color);
+  --primary-foreground: var(--cs_primary_text_color);
+  --secondary: var(--cs_accent_color);
+  --secondary-foreground: var(--cs_accent_text_color);
+  --muted: var(--cs_muted_bg);
+  --muted-foreground: var(--cs_body_color);
+  --accent: var(--cs_accent_color);
+  --accent-foreground: var(--cs_accent_text_color);
+  --destructive: #dc2626;
+  --border: var(--cs_border_color);
+  --input: var(--cs_border_color);
+  --ring: #ef4444;
+  --chart-1: #b91c1c;
+  --chart-2: #f87171;
+  --chart-3: #1e293b;
+  --chart-4: #64748b;
+  --chart-5: #fca5a5;
+  --radius: 0.75rem;
+  --sidebar: var(--cs_card_color);
+  --sidebar-foreground: var(--cs_heading_color);
+  --sidebar-primary: var(--cs_primary_color);
+  --sidebar-primary-foreground: var(--cs_primary_text_color);
+  --sidebar-accent: var(--cs_accent_color);
+  --sidebar-accent-foreground: var(--cs_accent_text_color);
+  --sidebar-border: var(--cs_border_color);
+  --sidebar-ring: #ef4444;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-outfit);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+  body {
+    @apply bg-background text-(--cs_body_color) antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-(--cs_heading_color);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Odommo components (flat cs_ classes) ---------- */
+@layer components {
+  .cs_container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .cs_section {
+    @apply py-16 md:py-24;
+  }
+
+  .cs_section_eyebrow {
+    @apply mb-3 inline-flex items-center gap-2 rounded-full bg-(--cs_accent_color) px-3 py-1 text-xs font-semibold tracking-wide text-(--cs_accent_text_color) uppercase;
+  }
+
+  .cs_section_title {
+    @apply font-heading text-3xl font-bold tracking-tight text-(--cs_heading_color) md:text-4xl;
+  }
+
+  .cs_section_subtitle {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-(--cs_body_color) md:text-lg;
+  }
+
+  .cs_btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* Primary red (main CTA) */
+  .cs_btn_style_1 {
+    @apply bg-(--cs_primary_color) text-(--cs_primary_text_color) hover:-translate-y-0.5 hover:bg-(--cs_primary_hover_color) hover:shadow-lg hover:shadow-red-700/25;
+  }
+
+  /* Outline */
+  .cs_btn_style_2 {
+    @apply border border-(--cs_border_color) bg-(--cs_card_color) text-(--cs_heading_color) hover:border-(--cs_primary_color) hover:text-(--cs_primary_color);
+  }
+
+  /* Soft rose */
+  .cs_btn_style_3 {
+    @apply bg-(--cs_accent_color) text-(--cs_accent_text_color) hover:bg-red-200;
+  }
+
+  .cs_card {
+    @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
+  }
+
+  .cs_card_title {
+    @apply font-heading text-lg font-semibold text-(--cs_heading_color);
+  }
+
+  .cs_blood_badge {
+    @apply inline-flex min-w-12 items-center justify-center rounded-lg bg-(--cs_primary_color) px-2.5 py-1 text-sm font-bold text-(--cs_primary_text_color);
+  }
+
+  .cs_form_label {
+    @apply mb-1.5 block text-sm font-medium text-(--cs_heading_color);
+  }
+
+  .cs_form_error {
+    @apply mt-1 text-xs font-medium text-destructive;
+  }
 }
