@@ -4,6 +4,8 @@ import { CircleCheck } from "lucide-react";
 type AuthLayoutProps = {
   title: string;
   subtitle: string;
+  // Heading on the red brand panel (large screens only)
+  panelTitle?: string;
   children: ReactNode;
 };
 
@@ -14,7 +16,12 @@ const promises = [
 ];
 
 // Two-panel card shared by the login and register pages
-export const AuthLayout = ({ title, subtitle, children }: AuthLayoutProps) => {
+export const AuthLayout = ({
+  title,
+  subtitle,
+  panelTitle = "One profile. Many lives you can help.",
+  children,
+}: AuthLayoutProps) => {
   return (
     <section className="cs_section py-10 md:py-16">
       <div className="cs_container">
@@ -22,9 +29,7 @@ export const AuthLayout = ({ title, subtitle, children }: AuthLayoutProps) => {
           {/* Brand panel */}
           <aside className="cs_auth_panel">
             <p className="text-sm font-semibold tracking-wide text-red-100 uppercase">Odommo donor network</p>
-            <h2 className="mt-3 font-heading text-3xl leading-tight font-bold text-white">
-              One profile. Many lives you can help.
-            </h2>
+            <h2 className="mt-3 font-heading text-3xl leading-tight font-bold text-white">{panelTitle}</h2>
             <ul className="mt-8 space-y-4">
               {promises.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-red-50">

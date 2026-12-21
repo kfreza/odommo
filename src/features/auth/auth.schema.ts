@@ -40,3 +40,11 @@ export const registerSchema = z
   });
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;
+
+// Login only checks that both fields are filled; the password rules apply at sign-up
+export const loginSchema = z.object({
+  email: z.email("Please enter a valid email address"),
+  password: z.string().min(1, "Please enter your password"),
+});
+
+export type LoginFormValues = z.infer<typeof loginSchema>;
