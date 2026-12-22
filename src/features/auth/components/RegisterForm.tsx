@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UserPlus } from "lucide-react";
+import { LoaderCircle, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { AvatarPicker } from "@/components/shared/AvatarPicker";
 import { BloodGroupSelect } from "@/components/shared/BloodGroupSelect";
@@ -11,16 +13,24 @@ import { LocationSelects } from "@/components/shared/LocationSelects";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { clearApiToken } from "@/lib/api-client";
+import { signUp } from "@/lib/auth-client";
 import { fieldClass } from "@/lib/form";
+import { uploadImage } from "@/lib/upload-image";
 import { registerSchema, type RegisterFormValues } from "../auth.schema";
 
 export const RegisterForm = () => {
+  const router = useRouter();
+  // Remembers the last upload, so trying again (e.g. after a taken email) does not upload the photo twice
+  const [uploadedPhoto, setUploadedPhoto] = useState<{ file: File; url: string } | null>(null);
+
   const {
     register,
     control,
     handleSubmit,
     setValue,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -35,9 +45,39 @@ export const RegisterForm = () => {
 
   const [district, upazila] = useWatch({ control, name: ["district", "upazila"] });
 
-  // TODO(Phase 4): upload the avatar to ImgBB and create the account with BetterAuth
-  const onSubmit = () => {
-    toast.info("Your details look good. Account creation is being connected and will be available soon.");
+  const onSubmit = async (values: RegisterFormValues) => {
+    try {
+      let photoUrl = uploadedPhoto?.file === values.avatar ? uploadedPhoto.url : null;
+      if (!photoUrl) {
+        photoUrl = await uploadImage(values.avatar);
+        setUploadedPhoto({ file: values.avatar, url: photoUrl });
+      }
+
+      const { error } = await signUp.email({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+        image: photoUrl,
+        bloodGroup: values.bloodGroup,
+        district: values.district,
+        upazila: values.upazila,
+      });
+
+      if (error) {
+        if (error.code?.startsWith("USER_ALREADY_EXISTS")) {
+          setError("email", { message: "This email already has an account. Try logging in." }, { shouldFocus: true });
+          return;
+        }
+        toast.error(error.message ?? "Your account could not be created. Please try again.");
+        return;
+      }
+
+      clearApiToken();
+      toast.success("Welcome to Odommo! Your account is ready.");
+      router.push("/dashboard");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -156,8 +196,9 @@ export const RegisterForm = () => {
         </div>
       </div>
 
-      <button type="submit" className="cs_btn cs_btn_style_1 mt-2 w-full">
-        <UserPlus className="size-4" /> Create account
+      <button type="submit" disabled={isSubmitting} className="cs_btn cs_btn_style_1 mt-2 w-full">
+        {isSubmitting ? <LoaderCircle className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
+        {isSubmitting ? "Creating your account…" : "Create account"}
       </button>
 
       <p className="text-center text-sm">

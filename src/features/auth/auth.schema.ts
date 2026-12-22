@@ -25,7 +25,13 @@ const donorFields = {
 
 // Checked again on the server when BetterAuth creates the user (lib/auth.ts)
 export const donorDetailsSchema = z
-  .object(donorFields)
+  .object({
+    ...donorFields,
+    image: z
+      .url("The photo link is not valid")
+      .refine((url) => url.startsWith("https://"), "The photo link must use https")
+      .nullish(),
+  })
   .refine(({ district, upazila }) => getUpazilasByDistrict(district).some((item) => item.name === upazila), {
     path: ["upazila"],
     message: "This upazila is not in the selected district",
