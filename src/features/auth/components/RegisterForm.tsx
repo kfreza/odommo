@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,8 +15,10 @@ import { Label } from "@/components/ui/label";
 import { clearApiToken } from "@/lib/api-client";
 import { signUp } from "@/lib/auth-client";
 import { fieldClass } from "@/lib/form";
+import { getSafeRedirect } from "@/lib/redirect";
 import { uploadImage } from "@/lib/upload-image";
 import { registerSchema, type RegisterFormValues } from "../auth.schema";
+import { AuthSwitchLink } from "./AuthSwitchLink";
 
 export const RegisterForm = () => {
   const router = useRouter();
@@ -74,7 +75,7 @@ export const RegisterForm = () => {
 
       clearApiToken();
       toast.success("Welcome to Odommo! Your account is ready.");
-      router.push("/dashboard");
+      router.push(getSafeRedirect(new URLSearchParams(window.location.search).get("redirect")));
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     }
@@ -203,9 +204,7 @@ export const RegisterForm = () => {
 
       <p className="text-center text-sm">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-(--cs_primary_color) hover:underline">
-          Log in
-        </Link>
+        <AuthSwitchLink href="/login">Log in</AuthSwitchLink>
       </p>
     </form>
   );

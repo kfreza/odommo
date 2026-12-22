@@ -1,29 +1,52 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LogIn } from "lucide-react";
+import { LoaderCircle, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { clearApiToken } from "@/lib/api-client";
+import { signIn } from "@/lib/auth-client";
 import { fieldClass } from "@/lib/form";
+import { getSafeRedirect } from "@/lib/redirect";
 import { loginSchema, type LoginFormValues } from "../auth.schema";
+import { AuthSwitchLink } from "./AuthSwitchLink";
 
 export const LoginForm = () => {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
 
-  // TODO(Phase 4): sign in with BetterAuth and go back to ?redirect= or the dashboard
-  const onSubmit = () => {
-    toast.info("Your details look good. Logging in is being connected and will be available soon.");
+  const onSubmit = async (values: LoginFormValues) => {
+    try {
+      const { data, error } = await signIn.email(values);
+
+      if (error) {
+        if (error.code === "INVALID_EMAIL_OR_PASSWORD") {
+          // Does not say which one is wrong, so nobody can use this form to find registered emails
+          setError("password", { message: "Email or password is incorrect" }, { shouldFocus: true });
+          return;
+        }
+        toast.error(error.message ?? "Could not log you in. Please try again.");
+        return;
+      }
+
+      clearApiToken();
+      toast.success(`Welcome back, ${data.user.name}!`);
+      router.push(getSafeRedirect(new URLSearchParams(window.location.search).get("redirect")));
+    } catch {
+      toast.error("Could not reach the server. Check your connection and try again.");
+    }
   };
 
   return (
@@ -56,15 +79,14 @@ export const LoginForm = () => {
         {errors.password && <p className="cs_form_error">{errors.password.message}</p>}
       </div>
 
-      <button type="submit" className="cs_btn cs_btn_style_1 mt-2 w-full">
-        <LogIn className="size-4" /> Log in
+      <button type="submit" disabled={isSubmitting} className="cs_btn cs_btn_style_1 mt-2 w-full">
+        {isSubmitting ? <LoaderCircle className="size-4 animate-spin" /> : <LogIn className="size-4" />}
+        {isSubmitting ? "Logging you in…" : "Log in"}
       </button>
 
       <p className="text-center text-sm">
         New to Odommo?{" "}
-        <Link href="/register" className="font-semibold text-(--cs_primary_color) hover:underline">
-          Join as a donor
-        </Link>
+        <AuthSwitchLink href="/register">Join as a donor</AuthSwitchLink>
       </p>
     </form>
   );
