@@ -1,4 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PROFILE_KEY } from "@/features/profile/hooks/useProfile";
 import {
   createDonationRequest,
   deleteDonationRequest,
@@ -54,7 +55,11 @@ export const useUpdateDonationStatus = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: ({ id, status }: { id: string; status: "done" | "canceled" }) => updateDonationStatus(id, status),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: REQUESTS_KEY }),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: REQUESTS_KEY });
+      // "Done" also saves the donor's last donation date, and the donor can be this user
+      queryClient.invalidateQueries({ queryKey: PROFILE_KEY });
+    },
   });
 };
 

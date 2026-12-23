@@ -7,9 +7,11 @@ import { LoaderCircle, Send } from "lucide-react";
 import { toast } from "sonner";
 import { BloodGroupSelect } from "@/components/shared/BloodGroupSelect";
 import { LocationSelects } from "@/components/shared/LocationSelects";
+import { URGENCY_LABELS } from "@/components/shared/UrgencyBadge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { URGENCY_LEVELS } from "@/constants";
 import { getErrorMessage } from "@/lib/api-client";
 import { getTodayInBangladesh } from "@/lib/date";
 import { fieldClass, textareaClass } from "@/lib/form";
@@ -35,6 +37,7 @@ const getDefaultValues = (request?: DonationRequest): Partial<DonationRequestFor
   bloodGroup: request?.bloodGroup,
   donationDate: request?.donationDate ?? "",
   donationTime: request?.donationTime ?? "",
+  urgency: request?.urgency ?? "normal",
   requestMessage: request?.requestMessage ?? "",
 });
 
@@ -189,6 +192,20 @@ export const DonationRequestForm = ({
           {errors.donationTime && <p className="cs_form_error">{errors.donationTime.message}</p>}
         </div>
       </div>
+
+      <fieldset>
+        <legend className="cs_form_label">How urgent is it?</legend>
+        <div className="grid grid-cols-3 gap-2 sm:max-w-md">
+          {URGENCY_LEVELS.map((level) => (
+            <label key={level} className="cs_choice">
+              <input type="radio" value={level} className="sr-only" {...register("urgency")} />
+              {URGENCY_LABELS[level]}
+            </label>
+          ))}
+        </div>
+        <p className="mt-1.5 text-xs">Critical and urgent requests are shown to donors first.</p>
+        {errors.urgency && <p className="cs_form_error">{errors.urgency.message}</p>}
+      </fieldset>
 
       <div>
         <Label htmlFor="request-message" className="cs_form_label">

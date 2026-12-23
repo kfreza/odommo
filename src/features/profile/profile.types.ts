@@ -10,5 +10,7 @@ export type Profile = {
   bloodGroup: BloodGroup;
   district: string;
   upazila: string;
+  lastDonationDate: string | null; // YYYY-MM-DD
+  nextDonationDate: string | null; // null: can donate now
   createdAt: string;
 };

@@ -1,5 +1,6 @@
-import { Mail, MapPin } from "lucide-react";
+import { CalendarClock, CircleCheck, Mail, MapPin } from "lucide-react";
 import { UserAvatar } from "@/components/shared/UserAvatar";
+import { formatDate } from "@/lib/date";
 import type { Donor } from "../search.types";
 
 export const DonorCard = ({ donor }: { donor: Donor }) => {
@@ -12,6 +13,18 @@ export const DonorCard = ({ donor }: { donor: Donor }) => {
       </div>
       <p className="flex items-center gap-2.5 text-sm">
         <MapPin className="size-4 shrink-0 text-(--cs_primary_color)" /> {donor.upazila}, {donor.district}
+      </p>
+      <p className="flex items-center gap-2.5 text-sm">
+        {donor.nextDonationDate ? (
+          <>
+            <CalendarClock className="size-4 shrink-0 text-amber-700" /> Can donate from{" "}
+            {formatDate(donor.nextDonationDate)}
+          </>
+        ) : (
+          <>
+            <CircleCheck className="size-4 shrink-0 text-green-700" /> Can donate now
+          </>
+        )}
       </p>
       {donor.email && (
         <a

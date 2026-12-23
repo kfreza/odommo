@@ -1,7 +1,9 @@
 import { apiClient, type ApiResponse } from "@/lib/api-client";
 import type { Profile } from "./profile.types";
 
-export type UpdateProfileInput = Pick<Profile, "name" | "bloodGroup" | "district" | "upazila"> & { image?: string };
+export type UpdateProfileInput = Pick<Profile, "name" | "bloodGroup" | "district" | "upazila" | "lastDonationDate"> & {
+  image?: string;
+};
 
 export const getProfile = async () => {
   const response = await apiClient.get<ApiResponse<Profile>>("/users/me");

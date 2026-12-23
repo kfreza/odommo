@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, Clock, Hospital, Mail, MapPin, UserRound } from "lucide-react";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { UrgencyBadge } from "@/components/shared/UrgencyBadge";
 import { formatDate, formatTime } from "@/lib/date";
 import { useDonationRequest } from "../hooks/useDonationRequests";
 import { DonateDialog } from "./DonateDialog";
@@ -51,7 +52,10 @@ export const RequestDetails = ({ id, user }: RequestDetailsProps) => {
       <article className="cs_card h-auto gap-7 p-6 sm:p-8">
         <header className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <StatusBadge status={request.status} />
+            <div className="flex flex-wrap gap-2">
+              <StatusBadge status={request.status} />
+              <UrgencyBadge urgency={request.urgency} />
+            </div>
             <h1 className="mt-3 font-heading text-2xl font-bold break-words text-(--cs_heading_color) md:text-3xl">
               {request.recipientName} needs blood
             </h1>

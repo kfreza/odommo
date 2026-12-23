@@ -15,13 +15,14 @@ type DonorSearchFormProps = {
 
 export const DonorSearchForm = ({ initialValues, onSearch }: DonorSearchFormProps) => {
   const {
+    register,
     control,
     handleSubmit,
     setValue,
     formState: { errors },
   } = useForm<DonorSearchValues>({
     resolver: zodResolver(donorSearchSchema),
-    defaultValues: initialValues ?? { district: "", upazila: "" },
+    defaultValues: initialValues ?? { district: "", upazila: "", eligible: false },
   });
 
   const [district, upazila] = useWatch({ control, name: ["district", "upazila"] });
@@ -65,9 +66,14 @@ export const DonorSearchForm = ({ initialValues, onSearch }: DonorSearchFormProp
         upazilaError={errors.upazila?.message}
       />
 
+      <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm font-medium md:col-span-2 lg:order-last lg:col-span-full">
+        <input type="checkbox" className="size-4.5 accent-(--cs_primary_color)" {...register("eligible")} />
+        Only donors who can donate now
+      </label>
+
       {/* Label-height spacer keeps the button level with the fields on large screens */}
       <div className="md:col-span-2 lg:col-span-1">
-        <span className="cs_form_label hidden lg:block" aria-hidden="true">
+        <span className="cs_form_label hidden leading-none lg:block" aria-hidden="true">
           &nbsp;
         </span>
         <button type="submit" className="cs_btn cs_btn_style_1 h-11 w-full py-0 lg:w-auto">

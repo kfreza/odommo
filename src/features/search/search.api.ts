@@ -6,7 +6,8 @@ type DonorPage = { page: number; limit: number };
 
 export const searchDonors = async (search: DonorSearchValues, { page, limit }: DonorPage, isLoggedIn: boolean) => {
   const client = isLoggedIn ? apiClient : publicApiClient;
-  const response = await client.get<ApiResponse<Donor[]>>("/search", { params: { ...search, page, limit } });
+  const params = { ...search, eligible: search.eligible || undefined, page, limit };
+  const response = await client.get<ApiResponse<Donor[]>>("/search", { params });
   return response.data;
 };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { HeartHandshake, LoaderCircle } from "lucide-react";
+import { HeartHandshake, LoaderCircle, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useProfile } from "@/features/profile/hooks/useProfile";
 import { getErrorMessage } from "@/lib/api-client";
 import { formatDate, formatTime } from "@/lib/date";
 import { fieldClass } from "@/lib/form";
@@ -28,6 +29,11 @@ type DonateDialogProps = {
 export const DonateDialog = ({ request, donor }: DonateDialogProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const { mutateAsync: donate, isPending } = useDonate();
+  const { data: profile } = useProfile();
+
+  // Only a warning: the blood bank decides, and the saved date may be out of date
+  const nextDonationDate = profile?.nextDonationDate;
+  const isTooSoon = Boolean(nextDonationDate && nextDonationDate > request.donationDate);
 
   const handleConfirm = async () => {
     try {
@@ -55,6 +61,15 @@ export const DonateDialog = ({ request, donor }: DonateDialogProps) => {
             and email.
           </DialogDescription>
         </DialogHeader>
+        {isTooSoon && profile?.lastDonationDate && nextDonationDate && (
+          <p role="alert" className="flex gap-2.5 rounded-xl bg-amber-50 p-3.5 text-sm text-amber-900">
+            <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+            <span>
+              You last gave blood on {formatDate(profile.lastDonationDate)}. It is safer to wait until{" "}
+              {formatDate(nextDonationDate)}. Please ask the blood bank before you confirm.
+            </span>
+          </p>
+        )}
         <div>
           <Label htmlFor="donor-name" className="cs_form_label">
             Donor name

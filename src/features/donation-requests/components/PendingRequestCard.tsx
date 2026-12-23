@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
+import { UrgencyBadge } from "@/components/shared/UrgencyBadge";
 import { formatDate, formatTime } from "@/lib/date";
 import type { PublicDonationRequest } from "../donation-requests.types";
 
@@ -19,6 +20,11 @@ export const PendingRequestCard = ({ request }: { request: PublicDonationRequest
         </div>
         <span className="cs_blood_badge">{request.bloodGroup}</span>
       </div>
+      {request.urgency !== "normal" && (
+        <div className="mt-3">
+          <UrgencyBadge urgency={request.urgency} />
+        </div>
+      )}
       <ul className="mt-5 mb-6 space-y-2.5 text-sm">
         {details.map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-center gap-2.5">

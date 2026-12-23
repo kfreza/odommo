@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LoaderCircle, Pencil, Save, X } from "lucide-react";
+import { CalendarClock, CircleCheck, LoaderCircle, Pencil, Save, X } from "lucide-react";
 import { toast } from "sonner";
 import { AvatarPicker } from "@/components/shared/AvatarPicker";
 import { BloodGroupSelect } from "@/components/shared/BloodGroupSelect";
@@ -13,17 +13,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { getErrorMessage } from "@/lib/api-client";
 import { useSession } from "@/lib/auth-client";
+import { formatDate, getTodayInBangladesh } from "@/lib/date";
 import { fieldClass } from "@/lib/form";
 import { uploadImage } from "@/lib/upload-image";
 import { useUpdateProfile } from "../hooks/useProfile";
 import { profileSchema, type ProfileFormValues } from "../profile.schema";
 import type { Profile } from "../profile.types";
 
-const toFormValues = ({ name, bloodGroup, district, upazila }: Profile): ProfileFormValues => ({
+const toFormValues = ({ name, bloodGroup, district, upazila, lastDonationDate }: Profile): ProfileFormValues => ({
   name,
   bloodGroup,
   district,
   upazila,
+  lastDonationDate: lastDonationDate ?? "",
   avatar: undefined,
 });
 
@@ -33,6 +35,7 @@ export const ProfileForm = ({ profile }: { profile: Profile }) => {
   const { mutateAsync: updateProfile } = useUpdateProfile();
   const { refetch: refetchSession } = useSession();
   const [isEditing, setIsEditing] = useState(false);
+  const [today] = useState(getTodayInBangladesh);
 
   const {
     register,
@@ -59,10 +62,10 @@ export const ProfileForm = ({ profile }: { profile: Profile }) => {
     setIsEditing(false);
   };
 
-  const onSubmit = async ({ avatar, ...values }: ProfileFormValues) => {
+  const onSubmit = async ({ avatar, lastDonationDate, ...values }: ProfileFormValues) => {
     try {
       const image = avatar ? await uploadImage(avatar) : undefined;
-      const updated = await updateProfile({ ...values, image });
+      const updated = await updateProfile({ ...values, lastDonationDate: lastDonationDate || null, image });
 
       reset(toFormValues(updated));
       setIsEditing(false);
@@ -174,6 +177,38 @@ export const ProfileForm = ({ profile }: { profile: Profile }) => {
             )}
           />
           {errors.bloodGroup && <p className="cs_form_error">{errors.bloodGroup.message}</p>}
+        </div>
+
+        <div>
+          <Label htmlFor="profile-last-donation" className="cs_form_label">
+            Last blood donation (optional)
+          </Label>
+          <Input
+            id="profile-last-donation"
+            type="date"
+            max={today}
+            className={fieldClass}
+            disabled={isLocked}
+            aria-invalid={!!errors.lastDonationDate}
+            {...register("lastDonationDate")}
+          />
+          {errors.lastDonationDate && <p className="cs_form_error">{errors.lastDonationDate.message}</p>}
+          {isEditing ? (
+            <p className="mt-1 text-xs">Leave it empty if you have never donated.</p>
+          ) : (
+            <p className="mt-2 flex items-center gap-2 text-sm font-medium text-(--cs_heading_color)">
+              {profile.nextDonationDate ? (
+                <>
+                  <CalendarClock className="size-4 shrink-0 text-amber-700" /> You can donate again from{" "}
+                  {formatDate(profile.nextDonationDate)}
+                </>
+              ) : (
+                <>
+                  <CircleCheck className="size-4 shrink-0 text-green-700" /> You can donate now
+                </>
+              )}
+            </p>
+          )}
         </div>
       </div>
     </form>

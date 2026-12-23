@@ -82,7 +82,7 @@ export const downloadDonorsPdf = async (donors: Donor[], search: DonorSearchValu
   doc.setFont("helvetica", "bold").setFontSize(18).setTextColor(185, 28, 28);
   doc.text(siteConfig.name, MARGIN, 20);
   doc.setFontSize(13).setTextColor(30, 41, 59);
-  doc.text(`${search.bloodGroup} blood donors in ${area}`, MARGIN, 29);
+  doc.text(`${search.bloodGroup} blood donors in ${area}${search.eligible ? " who can donate now" : ""}`, MARGIN, 29);
   doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(71, 85, 105);
   doc.text(`${donors.length} ${donors.length === 1 ? "donor" : "donors"}, downloaded on ${today}`, MARGIN, 35);
 

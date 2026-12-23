@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BLOOD_GROUPS } from "@/constants";
+import { BLOOD_GROUPS, URGENCY_LEVELS } from "@/constants";
 import { isPastInBangladesh } from "@/lib/date";
 import { getUpazilasByDistrict } from "@/lib/geo";
 
@@ -20,6 +20,7 @@ export const getDonationRequestSchema = (saved?: SavedDate) =>
       bloodGroup: z.enum(BLOOD_GROUPS, "Please select a blood group"),
       donationDate: z.string().min(1, "Please choose a date"),
       donationTime: z.string().min(1, "Please choose a time"),
+      urgency: z.enum(URGENCY_LEVELS, "Please choose how urgent it is"),
       requestMessage: z
         .string()
         .trim()

@@ -380,6 +380,11 @@
     @apply mb-1.5 block text-sm font-medium text-(--cs_heading_color);
   }
 
+  /* A radio button that looks like a button; the real input inside keeps keyboard and screen reader support */
+  .cs_choice {
+    @apply relative flex h-11 cursor-pointer items-center justify-center rounded-xl border border-(--cs_border_color) bg-(--cs_card_color) px-3 text-sm font-medium transition-colors hover:border-(--cs_primary_color) has-checked:border-(--cs_primary_color) has-checked:bg-(--cs_accent_color) has-checked:text-(--cs_accent_text_color) has-focus-visible:ring-3 has-focus-visible:ring-(--cs_primary_color)/30;
+  }
+
   .cs_form_error {
     @apply mt-1 text-xs font-medium text-destructive;
   }

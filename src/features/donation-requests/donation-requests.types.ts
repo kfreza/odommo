@@ -1,4 +1,4 @@
-import type { BloodGroup, DonationStatus } from "@/constants";
+import type { BloodGroup, DonationStatus, UrgencyLevel } from "@/constants";
 
 export type DonationRequest = {
   id: string;
@@ -14,6 +14,7 @@ export type DonationRequest = {
   donationDate: string; // YYYY-MM-DD
   donationTime: string; // HH:mm
   requestMessage: string;
+  urgency: UrgencyLevel;
   status: DonationStatus;
   donor: { id: string; name: string; email: string } | null;
   createdAt: string;
@@ -23,5 +24,12 @@ export type DonationRequest = {
 // What visitors see without logging in
 export type PublicDonationRequest = Pick<
   DonationRequest,
-  "id" | "recipientName" | "recipientDistrict" | "recipientUpazila" | "bloodGroup" | "donationDate" | "donationTime"
+  | "id"
+  | "recipientName"
+  | "recipientDistrict"
+  | "recipientUpazila"
+  | "bloodGroup"
+  | "donationDate"
+  | "donationTime"
+  | "urgency"
 >;

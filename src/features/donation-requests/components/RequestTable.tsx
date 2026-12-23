@@ -1,4 +1,5 @@
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { UrgencyBadge } from "@/components/shared/UrgencyBadge";
 import { formatDate, formatTime } from "@/lib/date";
 import type { DonationRequest } from "../donation-requests.types";
 import { RowActions, StatusActions } from "./RequestActions";
@@ -56,7 +57,10 @@ export const RequestTable = ({ requests, canManage }: RequestTableProps) => {
                 </td>
                 <td>
                   <div className="flex flex-col items-start gap-2">
-                    <StatusBadge status={request.status} />
+                    <div className="flex flex-wrap gap-1.5">
+                      <StatusBadge status={request.status} />
+                      <UrgencyBadge urgency={request.urgency} />
+                    </div>
                     <StatusActions request={request} />
                   </div>
                 </td>
@@ -85,7 +89,10 @@ export const RequestTable = ({ requests, canManage }: RequestTableProps) => {
               <p>
                 {formatDate(request.donationDate)}, {formatTime(request.donationTime)}
               </p>
-              <StatusBadge status={request.status} />
+              <div className="flex flex-wrap gap-1.5">
+                <StatusBadge status={request.status} />
+                <UrgencyBadge urgency={request.urgency} />
+              </div>
             </div>
             {request.donor && (
               <div className="rounded-xl bg-(--cs_muted_bg) p-3 text-sm">

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { BLOOD_GROUPS } from "@/constants";
 import { DISTRICTS, getUpazilasByDistrict } from "@/lib/geo";
 
-// Used by the form and to read a search back from the URL (?bloodGroup=&district=&upazila=)
+// Used by the form and to read a search back from the URL (?bloodGroup=&district=&upazila=&eligible=true)
 export const donorSearchSchema = z
   .object({
     bloodGroup: z.enum(BLOOD_GROUPS, "Please select a blood group"),
@@ -12,6 +12,8 @@ export const donorSearchSchema = z
       .refine((name) => DISTRICTS.some((item) => item.name === name), "Please select a district from the list"),
     // Empty means any upazila in the district
     upazila: z.string(),
+    // Only donors whose waiting time after the last donation is over
+    eligible: z.boolean(),
   })
   .refine(
     ({ district, upazila }) => !upazila || getUpazilasByDistrict(district).some((item) => item.name === upazila),
@@ -26,6 +28,7 @@ export const parseSearchParams = (params: URLSearchParams): DonorSearchValues | 
     bloodGroup: params.get("bloodGroup") ?? undefined,
     district: params.get("district") ?? "",
     upazila: params.get("upazila") ?? "",
+    eligible: params.get("eligible") === "true",
   });
   return result.success ? result.data : null;
 };
@@ -33,5 +36,6 @@ export const parseSearchParams = (params: URLSearchParams): DonorSearchValues | 
 export const toSearchQuery = (values: DonorSearchValues) => {
   const params = new URLSearchParams({ bloodGroup: values.bloodGroup, district: values.district });
   if (values.upazila) params.set("upazila", values.upazila);
+  if (values.eligible) params.set("eligible", "true");
   return params.toString();
 };

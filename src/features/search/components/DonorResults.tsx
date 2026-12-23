@@ -41,9 +41,15 @@ export const DonorResults = ({ search, page, getHref }: DonorResultsProps) => {
     return (
       <Notice
         icon={SearchX}
-        title={`No ${search.bloodGroup} donors in ${area} yet`}
+        title={
+          search.eligible
+            ? `No ${search.bloodGroup} donors in ${area} can donate now`
+            : `No ${search.bloodGroup} donors in ${area} yet`
+        }
         message={
-          search.upazila
+          search.eligible
+            ? 'Untick "Only donors who can donate now" to see everyone, or try a nearby district.'
+            : search.upazila
             ? 'Try "Any upazila" to search the whole district, or a nearby district.'
             : "Try a nearby district, or create a donation request so donors can find you."
         }
@@ -67,6 +73,7 @@ export const DonorResults = ({ search, page, getHref }: DonorResultsProps) => {
         <div>
           <h2 className="font-heading text-xl font-semibold text-(--cs_heading_color)">
             {total} {search.bloodGroup} {total === 1 ? "donor" : "donors"} in {area}
+            {search.eligible && " who can donate now"}
           </h2>
           {!isLoggedIn && (
             <p className="mt-1 text-sm">

@@ -4,6 +4,9 @@ export type BloodGroup = (typeof BLOOD_GROUPS)[number];
 export const DONATION_STATUSES = ["pending", "inprogress", "done", "canceled"] as const;
 export type DonationStatus = (typeof DONATION_STATUSES)[number];
 
+export const URGENCY_LEVELS = ["normal", "urgent", "critical"] as const;
+export type UrgencyLevel = (typeof URGENCY_LEVELS)[number];
+
 export const USER_ROLES = ["donor", "volunteer", "admin"] as const;
 export type Role = (typeof USER_ROLES)[number];
 
