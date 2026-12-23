@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { ChatWidget } from "@/features/chat/components/ChatWidget";
 
 // Pages that need login but live outside the dashboard; each page calls requireSession()
 const PrivateLayout = ({ children }: LayoutProps<"/">) => {
@@ -12,6 +13,7 @@ const PrivateLayout = ({ children }: LayoutProps<"/">) => {
       </Suspense>
       <main className="flex flex-1 flex-col">{children}</main>
       <Footer />
+      <ChatWidget />
     </>
   );
 };

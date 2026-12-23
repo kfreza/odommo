@@ -321,6 +321,31 @@
     @apply pointer-events-none opacity-40;
   }
 
+  /* Chat assistant */
+  .cs_chat_button {
+    @apply fixed right-4 bottom-4 z-40 inline-flex size-14 cursor-pointer items-center justify-center rounded-full bg-(--cs_primary_color) text-(--cs_primary_text_color) shadow-lg ring-2 shadow-black/25 ring-white transition-colors hover:bg-(--cs_primary_hover_color) focus-visible:ring-4 focus-visible:ring-ring focus-visible:outline-none sm:right-6 sm:bottom-6;
+  }
+
+  .cs_chat_panel {
+    @apply fixed inset-x-3 bottom-21 z-40 flex h-[min(34rem,calc(100dvh-7rem))] flex-col overflow-hidden rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) shadow-2xl shadow-black/20 sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-96;
+  }
+
+  .cs_chat_header_btn {
+    @apply inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none;
+  }
+
+  .cs_chat_bubble {
+    @apply w-fit max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm break-words whitespace-pre-line;
+  }
+
+  .cs_chat_bubble_user {
+    @apply self-end rounded-br-md bg-(--cs_primary_color) text-(--cs_primary_text_color);
+  }
+
+  .cs_chat_bubble_assistant {
+    @apply rounded-bl-md bg-(--cs_muted_bg) text-(--cs_heading_color);
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }
