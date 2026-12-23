@@ -1,8 +1,6 @@
 import { apiClient, type ApiResponse } from "@/lib/api-client";
 import type { Profile } from "./profile.types";
 
-export const PROFILE_QUERY_KEY = ["profile"];
-
 export type UpdateProfileInput = Pick<Profile, "name" | "bloodGroup" | "district" | "upazila"> & { image?: string };
 
 export const getProfile = async () => {

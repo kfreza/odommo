@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, Pencil, Save, X } from "lucide-react";
@@ -16,7 +15,7 @@ import { getErrorMessage } from "@/lib/api-client";
 import { useSession } from "@/lib/auth-client";
 import { fieldClass } from "@/lib/form";
 import { uploadImage } from "@/lib/upload-image";
-import { PROFILE_QUERY_KEY, updateProfile } from "../profile.api";
+import { useUpdateProfile } from "../hooks/useProfile";
 import { profileSchema, type ProfileFormValues } from "../profile.schema";
 import type { Profile } from "../profile.types";
 
@@ -31,7 +30,7 @@ const toFormValues = ({ name, bloodGroup, district, upazila }: Profile): Profile
 // Read-only until Edit is pressed; Save stores the changes and locks the form again
 export const ProfileForm = ({ profile }: { profile: Profile }) => {
   const router = useRouter();
-  const queryClient = useQueryClient();
+  const { mutateAsync: updateProfile } = useUpdateProfile();
   const { refetch: refetchSession } = useSession();
   const [isEditing, setIsEditing] = useState(false);
 
@@ -65,7 +64,6 @@ export const ProfileForm = ({ profile }: { profile: Profile }) => {
       const image = avatar ? await uploadImage(avatar) : undefined;
       const updated = await updateProfile({ ...values, image });
 
-      queryClient.setQueryData(PROFILE_QUERY_KEY, updated);
       reset(toFormValues(updated));
       setIsEditing(false);
       toast.success("Your profile has been updated.");

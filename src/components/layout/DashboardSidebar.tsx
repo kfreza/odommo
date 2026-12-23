@@ -7,7 +7,7 @@ import { Logo } from "@/components/shared/Logo";
 import { UserAvatar } from "@/components/shared/UserAvatar";
 import { ROLE_LABELS, getDashboardNav } from "@/config/dashboard-nav";
 import type { Role } from "@/constants";
-import { useLogout } from "@/features/auth/hooks/use-logout";
+import { useLogout } from "@/features/auth/hooks/useLogout";
 import { cn } from "@/lib/utils";
 
 export type DashboardUser = {

@@ -7,7 +7,7 @@ import { Logo } from "@/components/shared/Logo";
 import { UserAvatar } from "@/components/shared/UserAvatar";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { privateNavLinks, publicNavLinks } from "@/config/nav";
-import { useLogout } from "@/features/auth/hooks/use-logout";
+import { useLogout } from "@/features/auth/hooks/useLogout";
 import { useSession } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { UserMenu } from "./UserMenu";
