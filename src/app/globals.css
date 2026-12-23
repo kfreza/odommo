@@ -300,6 +300,27 @@
     @apply border-t border-(--cs_border_color) px-4 py-4 align-top;
   }
 
+  /* List filters and page numbers */
+  .cs_filter_link {
+    @apply rounded-full border border-(--cs_border_color) bg-(--cs_card_color) px-4 py-1.5 text-sm font-medium transition-colors hover:border-(--cs_primary_color) hover:text-(--cs_primary_color);
+  }
+
+  .cs_filter_link_active {
+    @apply border-(--cs_primary_color) bg-(--cs_primary_color) text-(--cs_primary_text_color) hover:text-(--cs_primary_text_color);
+  }
+
+  .cs_page_link {
+    @apply inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-(--cs_border_color) bg-(--cs_card_color) px-2 text-sm font-semibold text-(--cs_heading_color) transition-colors hover:border-(--cs_primary_color) hover:text-(--cs_primary_color);
+  }
+
+  .cs_page_link_active {
+    @apply border-(--cs_primary_color) bg-(--cs_primary_color) text-(--cs_primary_text_color) hover:text-(--cs_primary_text_color);
+  }
+
+  .cs_page_link_disabled {
+    @apply pointer-events-none opacity-40;
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }

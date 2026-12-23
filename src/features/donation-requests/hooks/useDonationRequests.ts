@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createDonationRequest,
   deleteDonationRequest,
@@ -14,7 +14,11 @@ import type { DonationRequestFormValues } from "../donation-requests.schema";
 const REQUESTS_KEY = ["donation-requests"];
 
 export const useMyDonationRequests = (params: DonationRequestListParams) =>
-  useQuery({ queryKey: [...REQUESTS_KEY, "my", params], queryFn: () => getMyDonationRequests(params) });
+  useQuery({
+    queryKey: [...REQUESTS_KEY, "my", params],
+    queryFn: () => getMyDonationRequests(params),
+    placeholderData: keepPreviousData, // keeps the current page on screen while the next one loads
+  });
 
 export const useDonationRequest = (id: string) =>
   useQuery({ queryKey: [...REQUESTS_KEY, "detail", id], queryFn: () => getDonationRequest(id) });
