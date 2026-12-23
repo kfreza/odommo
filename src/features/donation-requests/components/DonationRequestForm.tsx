@@ -73,7 +73,7 @@ export const DonationRequestForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="cs_card h-auto gap-5 p-6 sm:p-8">
+    <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate className="cs_card h-auto gap-5 p-6 sm:p-8">
       <div className="grid gap-5 md:grid-cols-2">
         <div>
           <Label htmlFor="request-requester-name" className="cs_form_label">

@@ -79,8 +79,10 @@ export const RegisterForm = () => {
     }
   };
 
+  // method="post": if someone submits before the page's JavaScript is ready, the browser sends the form itself.
+  // With the default GET the password would end up in the URL.
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5">
+    <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-5">
       <div>
         <Label htmlFor="register-avatar" className="cs_form_label">
           Profile photo

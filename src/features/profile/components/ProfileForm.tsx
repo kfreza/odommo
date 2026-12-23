@@ -77,7 +77,7 @@ export const ProfileForm = ({ profile }: { profile: Profile }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="cs_card h-auto gap-6 p-6 sm:p-8">
+    <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate className="cs_card h-auto gap-6 p-6 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <Label htmlFor="profile-avatar" className="cs_form_label">
