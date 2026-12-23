@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, LogOut } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { UserAvatar } from "@/components/shared/UserAvatar";
 import { ROLE_LABELS, getDashboardNav } from "@/config/dashboard-nav";
 import type { Role } from "@/constants";
+import { useLogout } from "@/features/auth/hooks/use-logout";
 import { cn } from "@/lib/utils";
 
 export type DashboardUser = {
@@ -26,6 +27,7 @@ type DashboardSidebarProps = {
 export const DashboardSidebar = ({ user, onNavigate }: DashboardSidebarProps) => {
   const pathname = usePathname();
   const navItems = getDashboardNav(user.role);
+  const { logout, isLoggingOut } = useLogout();
 
   // "/dashboard" must match exactly, other links also match their sub-pages
   const isActive = (href: string) =>
@@ -55,11 +57,14 @@ export const DashboardSidebar = ({ user, onNavigate }: DashboardSidebarProps) =>
         </ul>
       </nav>
 
-      <div className="space-y-3 border-t border-(--cs_border_color) p-4">
+      <div className="space-y-1 border-t border-(--cs_border_color) p-4">
         <Link href="/" onClick={onNavigate} className="cs_dash_link">
           <ArrowLeft className="size-5 shrink-0" /> Back to website
         </Link>
-        <div className="flex items-center gap-3 rounded-xl bg-(--cs_muted_bg) p-3">
+        <button type="button" onClick={logout} disabled={isLoggingOut} className="cs_dash_link w-full cursor-pointer">
+          <LogOut className="size-5 shrink-0" /> Logout
+        </button>
+        <div className="mt-3 flex items-center gap-3 rounded-xl bg-(--cs_muted_bg) p-3">
           <UserAvatar name={user.name} image={user.image} />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-(--cs_heading_color)">{user.name}</p>

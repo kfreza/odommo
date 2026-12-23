@@ -6,6 +6,9 @@ export type NavLink = {
 // Links shown to everyone in the public navbar
 export const publicNavLinks: NavLink[] = [{ label: "Donation requests", href: "/donation-requests" }];
 
+// Added to the navbar after login
+export const privateNavLinks: NavLink[] = [{ label: "Funding", href: "/funding" }];
+
 // Footer link columns
 export const footerLinkGroups: { title: string; links: NavLink[] }[] = [
   {
