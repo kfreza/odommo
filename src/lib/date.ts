@@ -7,3 +7,15 @@ export const getTodayInBangladesh = () => new Date(Date.now() + BD_OFFSET_MS).to
 // The server applies the same rule. A malformed date or time gives NaN, which is not "past".
 export const isPastInBangladesh = (date: string, time: string) =>
   new Date(`${date}T${time}:00+06:00`).getTime() <= Date.now();
+
+// "2026-12-31" → "31 Dec 2026"
+export const formatDate = (date: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
+    new Date(`${date}T00:00:00Z`),
+  );
+
+// "16:30" → "4:30 PM"
+export const formatTime = (time: string) =>
+  new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(
+    new Date(`2000-01-01T${time}:00Z`),
+  );
