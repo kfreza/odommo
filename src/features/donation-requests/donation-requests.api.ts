@@ -1,7 +1,7 @@
 import type { DonationStatus } from "@/constants";
-import { apiClient, type ApiResponse } from "@/lib/api-client";
+import { apiClient, publicApiClient, type ApiResponse } from "@/lib/api-client";
 import type { DonationRequestFormValues } from "./donation-requests.schema";
-import type { DonationRequest } from "./donation-requests.types";
+import type { DonationRequest, PublicDonationRequest } from "./donation-requests.types";
 
 const BASE_PATH = "/donation-requests";
 
@@ -14,6 +14,11 @@ export type DonationRequestListParams = { status?: DonationStatus; page?: number
 export const getDonationRequests = async (scope: RequestScope, params: DonationRequestListParams) => {
   const path = scope === "my" ? `${BASE_PATH}/my` : BASE_PATH;
   const response = await apiClient.get<ApiResponse<DonationRequest[]>>(path, { params });
+  return response.data;
+};
+
+export const getPendingRequests = async (params: { page?: number; limit?: number }) => {
+  const response = await publicApiClient.get<ApiResponse<PublicDonationRequest[]>>(`${BASE_PATH}/pending`, { params });
   return response.data;
 };
 

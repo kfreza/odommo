@@ -4,6 +4,7 @@ import {
   deleteDonationRequest,
   getDonationRequest,
   getDonationRequests,
+  getPendingRequests,
   updateDonationRequest,
   updateDonationStatus,
   type DonationRequestListParams,
@@ -19,6 +20,13 @@ export const useDonationRequests = (scope: RequestScope, params: DonationRequest
     queryKey: [...REQUESTS_KEY, scope, params],
     queryFn: () => getDonationRequests(scope, params),
     placeholderData: keepPreviousData, // keeps the current page on screen while the next one loads
+  });
+
+export const usePendingRequests = (params: { page?: number; limit?: number }) =>
+  useQuery({
+    queryKey: [...REQUESTS_KEY, "pending", params],
+    queryFn: () => getPendingRequests(params),
+    placeholderData: keepPreviousData,
   });
 
 export const useDonationRequest = (id: string) =>

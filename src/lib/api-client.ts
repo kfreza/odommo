@@ -18,6 +18,11 @@ export const apiClient = axios.create({
   baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api`,
 });
 
+// For public endpoints: sends no token, so visitors who are not logged in cause no 401 from /api/token
+export const publicApiClient = axios.create({
+  baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api`,
+});
+
 /* ---------- token ---------- */
 
 const REFRESH_BEFORE_MS = 60_000;

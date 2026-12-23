@@ -19,3 +19,9 @@ export type DonationRequest = {
   createdAt: string;
   updatedAt: string;
 };
+
+// What visitors see without logging in
+export type PublicDonationRequest = Pick<
+  DonationRequest,
+  "id" | "recipientName" | "recipientDistrict" | "recipientUpazila" | "bloodGroup" | "donationDate" | "donationTime"
+>;
