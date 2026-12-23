@@ -1,7 +1,9 @@
 import {
+  ClipboardCheck,
   ClipboardList,
   ClipboardPlus,
   Droplets,
+  HandHeart,
   LayoutDashboard,
   UserRound,
   Users,
@@ -24,6 +26,7 @@ export const dashboardNavItems: DashboardNavItem[] = [
   { label: "My profile", href: "/dashboard/profile", icon: UserRound, roles: ALL_ROLES },
   { label: "My donation requests", href: "/dashboard/my-donation-requests", icon: ClipboardList, roles: ALL_ROLES },
   { label: "Create request", href: "/dashboard/create-donation-request", icon: ClipboardPlus, roles: ALL_ROLES },
+  { label: "Become a volunteer", href: "/dashboard/become-volunteer", icon: HandHeart, roles: ["donor"] },
   { label: "All users", href: "/dashboard/all-users", icon: Users, roles: ["admin"] },
   {
     label: "All blood requests",
@@ -31,6 +34,7 @@ export const dashboardNavItems: DashboardNavItem[] = [
     icon: Droplets,
     roles: ["admin", "volunteer"],
   },
+  { label: "Volunteer requests", href: "/dashboard/volunteer-requests", icon: ClipboardCheck, roles: ["admin"] },
 ];
 
 export const getDashboardNav = (role: Role) => dashboardNavItems.filter((item) => item.roles.includes(role));

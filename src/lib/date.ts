@@ -19,3 +19,7 @@ export const formatTime = (time: string) =>
   new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "UTC" }).format(
     new Date(`2000-01-01T${time}:00Z`),
   );
+
+// An API timestamp such as createdAt → "23 Dec 2026", the date it was in Bangladesh
+export const formatTimestamp = (timestamp: string) =>
+  formatDate(new Date(new Date(timestamp).getTime() + BD_OFFSET_MS).toISOString().slice(0, 10));
