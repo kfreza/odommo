@@ -23,3 +23,11 @@ export const getSafeRedirect = (value: string | null | undefined): string => {
 
   return `${url.pathname}${url.search}${url.hash}`;
 };
+
+// Browser only: leaves the login or register page for ?redirect= or the dashboard.
+// A full page load on purpose. While logged out, Next.js may already have prefetched "/dashboard" and cached
+// its answer (a redirect to login); router.push() would reuse that and leave the user on the login page.
+export const goAfterAuth = () => {
+  const target = new URLSearchParams(window.location.search).get("redirect");
+  window.location.assign(getSafeRedirect(target));
+};

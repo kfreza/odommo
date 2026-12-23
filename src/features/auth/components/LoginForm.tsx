@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, LogIn } from "lucide-react";
@@ -11,12 +10,11 @@ import { Label } from "@/components/ui/label";
 import { clearApiToken } from "@/lib/api-client";
 import { signIn } from "@/lib/auth-client";
 import { fieldClass } from "@/lib/form";
-import { getSafeRedirect } from "@/lib/redirect";
+import { goAfterAuth } from "@/lib/redirect";
 import { loginSchema, type LoginFormValues } from "../auth.schema";
 import { AuthSwitchLink } from "./AuthSwitchLink";
 
 export const LoginForm = () => {
-  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -43,7 +41,7 @@ export const LoginForm = () => {
 
       clearApiToken();
       toast.success(`Welcome back, ${data.user.name}!`);
-      router.push(getSafeRedirect(new URLSearchParams(window.location.search).get("redirect")));
+      goAfterAuth();
     } catch {
       toast.error("Could not reach the server. Check your connection and try again.");
     }

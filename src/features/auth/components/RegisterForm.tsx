@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle, UserPlus } from "lucide-react";
@@ -15,13 +14,12 @@ import { Label } from "@/components/ui/label";
 import { clearApiToken } from "@/lib/api-client";
 import { signUp } from "@/lib/auth-client";
 import { fieldClass } from "@/lib/form";
-import { getSafeRedirect } from "@/lib/redirect";
+import { goAfterAuth } from "@/lib/redirect";
 import { uploadImage } from "@/lib/upload-image";
 import { registerSchema, type RegisterFormValues } from "../auth.schema";
 import { AuthSwitchLink } from "./AuthSwitchLink";
 
 export const RegisterForm = () => {
-  const router = useRouter();
   // Remembers the last upload, so trying again (e.g. after a taken email) does not upload the photo twice
   const [uploadedPhoto, setUploadedPhoto] = useState<{ file: File; url: string } | null>(null);
 
@@ -75,7 +73,7 @@ export const RegisterForm = () => {
 
       clearApiToken();
       toast.success("Welcome to Odommo! Your account is ready.");
-      router.push(getSafeRedirect(new URLSearchParams(window.location.search).get("redirect")));
+      goAfterAuth();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Something went wrong. Please try again.");
     }

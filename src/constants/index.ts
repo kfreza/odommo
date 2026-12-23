@@ -9,3 +9,6 @@ export type Role = (typeof USER_ROLES)[number];
 
 export const USER_STATUSES = ["active", "blocked"] as const;
 export type UserStatus = (typeof USER_STATUSES)[number];
+
+// Request header that carries the current path from proxy.ts to server components
+export const PATH_HEADER = "x-odommo-path";
