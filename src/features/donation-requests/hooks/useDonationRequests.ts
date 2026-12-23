@@ -2,6 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import {
   createDonationRequest,
   deleteDonationRequest,
+  donateToRequest,
   getDonationRequest,
   getDonationRequests,
   getPendingRequests,
@@ -48,7 +49,7 @@ export const useUpdateDonationRequest = (id: string) => {
   });
 };
 
-// These two refresh the lists even after an error: it usually means someone else changed the request first
+// These three refresh the lists even after an error: it usually means someone else changed the request first
 export const useUpdateDonationStatus = () => {
   const queryClient = useQueryClient();
   return useMutation({
@@ -61,6 +62,14 @@ export const useDeleteDonationRequest = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: deleteDonationRequest,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: REQUESTS_KEY }),
+  });
+};
+
+export const useDonate = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: donateToRequest,
     onSettled: () => queryClient.invalidateQueries({ queryKey: REQUESTS_KEY }),
   });
 };

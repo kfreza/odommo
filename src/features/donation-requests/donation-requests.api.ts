@@ -45,3 +45,8 @@ export const updateDonationStatus = async (id: string, status: "done" | "cancele
 export const deleteDonationRequest = async (id: string) => {
   await apiClient.delete(`${BASE_PATH}/${id}`);
 };
+
+export const donateToRequest = async (id: string) => {
+  const response = await apiClient.patch<ApiResponse<DonationRequest>>(`${BASE_PATH}/${id}/donate`);
+  return response.data.data;
+};

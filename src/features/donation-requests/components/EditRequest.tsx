@@ -1,15 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { isAxiosError } from "axios";
-import { FileSearch, Lock, ShieldAlert } from "lucide-react";
+import { Lock, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
-import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
-import { PageLoader } from "@/components/shared/PageLoader";
 import type { Role } from "@/constants";
 import { useDonationRequest, useUpdateDonationRequest } from "../hooks/useDonationRequests";
 import { DonationRequestForm } from "./DonationRequestForm";
+import { RequestLoadState } from "./RequestLoadState";
 
 type EditRequestProps = {
   id: string;
@@ -22,16 +20,7 @@ export const EditRequest = ({ id, user }: EditRequestProps) => {
   const { data: request, error, refetch } = useDonationRequest(id);
   const { mutateAsync: updateRequest } = useUpdateDonationRequest(id);
 
-  if (!request) {
-    if (!error) return <PageLoader label="Loading the request" />;
-    const status = isAxiosError(error) ? error.response?.status : undefined;
-    if (status === 404 || status === 400) {
-      return (
-        <Notice icon={FileSearch} title="Request not found" message="It may have been deleted, or the link is wrong." />
-      );
-    }
-    return <ErrorView error={error} retry={refetch} />;
-  }
+  if (!request) return <RequestLoadState error={error} retry={refetch} />;
 
   const isOwner = request.requesterId === user.id;
   if (!isOwner && user.role !== "admin") {
