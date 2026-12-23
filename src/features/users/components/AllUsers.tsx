@@ -3,8 +3,8 @@
 import { SearchX } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
-import { PageLoader } from "@/components/shared/PageLoader";
 import { Pagination } from "@/components/shared/Pagination";
+import { TableSkeleton } from "@/components/shared/Skeletons";
 import { StatusFilter } from "@/components/shared/StatusFilter";
 import { USER_STATUSES } from "@/constants";
 import { useLastPageRedirect, useListParams } from "@/hooks/useListParams";
@@ -24,7 +24,7 @@ export const AllUsers = ({ currentUserId }: { currentUserId: string }) => {
 
   const renderList = () => {
     if (!data) {
-      return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading users" />;
+      return error ? <ErrorView error={error} retry={refetch} /> : <TableSkeleton label="Loading users" />;
     }
     if (total === 0) {
       return <Notice icon={SearchX} title="No users found" message="No users have this status. Try another filter." />;

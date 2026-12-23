@@ -3,8 +3,8 @@
 import { HeartHandshake } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
-import { PageLoader } from "@/components/shared/PageLoader";
 import { Pagination } from "@/components/shared/Pagination";
+import { CardGridSkeleton } from "@/components/shared/Skeletons";
 import { useLastPageRedirect, useListParams } from "@/hooks/useListParams";
 import { cn } from "@/lib/utils";
 import { usePendingRequests } from "../hooks/useDonationRequests";
@@ -22,7 +22,7 @@ export const PendingRequests = () => {
   useLastPageRedirect(!isPlaceholderData && total > 0 && page > totalPages, getHref({ page: totalPages }));
 
   if (!data) {
-    return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading requests" />;
+    return error ? <ErrorView error={error} retry={refetch} /> : <CardGridSkeleton label="Loading requests" />;
   }
 
   if (total === 0) {

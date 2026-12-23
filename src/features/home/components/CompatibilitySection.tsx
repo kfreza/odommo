@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, Info } from "lucide-react";
+import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { BLOOD_GROUPS, type BloodGroup } from "@/constants";
 import { CAN_RECEIVE_FROM, getCanDonateTo } from "@/constants/blood-compatibility";
@@ -47,11 +48,13 @@ export const CompatibilitySection = () => {
   return (
     <section className="cs_section bg-(--cs_card_color)">
       <div className="cs_container">
-        <SectionHeading
-          eyebrow="Blood compatibility"
-          title="Who can you help?"
-          subtitle="Pick a blood group to see who it can donate to and who it can receive from."
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="Blood compatibility"
+            title="Who can you help?"
+            subtitle="Pick a blood group to see who it can donate to and who it can receive from."
+          />
+        </Reveal>
 
         <div
           role="radiogroup"

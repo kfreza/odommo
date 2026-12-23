@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Droplet, HeartHandshake, UserPlus } from "lucide-react";
+import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const steps = [
@@ -24,21 +25,25 @@ export const HowItWorksSection = () => {
   return (
     <section className="cs_section">
       <div className="cs_container">
-        <SectionHeading
-          eyebrow="How it works"
-          title="Three steps from need to donation"
-          subtitle="No paperwork and no waiting lists. Just people helping people in their own community."
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="How it works"
+            title="Three steps from need to donation"
+            subtitle="No paperwork and no waiting lists. Just people helping people in their own community."
+          />
+        </Reveal>
 
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title} className="cs_step">
-              <span className="cs_step_number">{String(index + 1).padStart(2, "0")}</span>
-              <span className="cs_feature_icon">
-                <step.icon className="size-6" />
-              </span>
-              <h3 className="cs_card_title mt-5">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed">{step.text}</p>
+            <li key={step.title}>
+              <Reveal delay={index * 0.15} className="cs_step h-full">
+                <span className="cs_step_number">{String(index + 1).padStart(2, "0")}</span>
+                <span className="cs_feature_icon">
+                  <step.icon className="size-6" />
+                </span>
+                <h3 className="cs_card_title mt-5">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{step.text}</p>
+              </Reveal>
             </li>
           ))}
         </ol>

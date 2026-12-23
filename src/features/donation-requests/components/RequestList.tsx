@@ -4,8 +4,8 @@ import Link from "next/link";
 import { ClipboardPlus, SearchX } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
-import { PageLoader } from "@/components/shared/PageLoader";
 import { Pagination } from "@/components/shared/Pagination";
+import { TableSkeleton } from "@/components/shared/Skeletons";
 import { STATUS_LABELS } from "@/components/shared/StatusBadge";
 import { StatusFilter } from "@/components/shared/StatusFilter";
 import { DONATION_STATUSES } from "@/constants";
@@ -34,7 +34,7 @@ export const RequestList = ({ scope, canManage }: RequestListProps) => {
 
   const renderList = () => {
     if (!data) {
-      return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading requests" />;
+      return error ? <ErrorView error={error} retry={refetch} /> : <TableSkeleton label="Loading requests" />;
     }
     if (total === 0 && status) {
       return (

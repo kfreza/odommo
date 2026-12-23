@@ -1,4 +1,5 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { siteConfig } from "@/config/site";
 import { toTelHref } from "@/lib/format";
@@ -17,11 +18,13 @@ export const ContactSection = () => {
   return (
     <section id="contact" className="cs_section scroll-mt-20">
       <div className="cs_container">
-        <SectionHeading
-          eyebrow="Contact us"
-          title="We are here to help"
-          subtitle="Questions about donating, a request, or volunteering? Call us or send a message."
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="Contact us"
+            title="We are here to help"
+            subtitle="Questions about donating, a request, or volunteering? Call us or send a message."
+          />
+        </Reveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.6fr]">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">

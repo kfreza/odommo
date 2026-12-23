@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PageLoader } from "@/components/shared/PageLoader";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { CardGridSkeleton } from "@/components/shared/Skeletons";
 import { PendingRequests } from "@/features/donation-requests/components/PendingRequests";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ const DonationRequestsPage = () => {
         />
         <div className="mt-12">
           {/* The page number is read from the URL, which needs a Suspense boundary */}
-          <Suspense fallback={<PageLoader label="Loading requests" />}>
+          <Suspense fallback={<CardGridSkeleton label="Loading requests" />}>
             <PendingRequests />
           </Suspense>
         </div>

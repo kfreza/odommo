@@ -2,7 +2,7 @@
 
 import { Droplets, HandCoins, Users } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
-import { PageLoader } from "@/components/shared/PageLoader";
+import { StatsSkeleton } from "@/components/shared/Skeletons";
 import { formatNumber, formatTaka } from "@/lib/format";
 import { useStats } from "../hooks/useStats";
 import { RequestsChart } from "./RequestsChart";
@@ -14,7 +14,7 @@ export const StaffHome = () => {
   const { data, error, refetch } = useStats();
 
   if (!data) {
-    return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading statistics" />;
+    return error ? <ErrorView error={error} retry={refetch} /> : <StatsSkeleton label="Loading statistics" />;
   }
 
   const { totals, requestsByStatus, requestsOverTime } = data;

@@ -27,6 +27,10 @@ const RootLayout = ({ children }: LayoutProps<"/">) => {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} h-full`}>
       <body className="flex min-h-full flex-col">
+        <noscript>
+          {/* Reveal starts hidden and needs JavaScript to appear */}
+          <style>{"[data-reveal] { opacity: 1 !important; transform: none !important; }"}</style>
+        </noscript>
         <QueryProvider>{children}</QueryProvider>
         <Toaster richColors position="top-center" />
       </body>

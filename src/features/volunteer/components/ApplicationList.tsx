@@ -3,8 +3,8 @@
 import { Inbox } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
-import { PageLoader } from "@/components/shared/PageLoader";
 import { Pagination } from "@/components/shared/Pagination";
+import { CardGridSkeleton } from "@/components/shared/Skeletons";
 import { StatusFilter } from "@/components/shared/StatusFilter";
 import { useLastPageRedirect, useListParams } from "@/hooks/useListParams";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,7 @@ export const ApplicationList = () => {
 
   const renderList = () => {
     if (!data) {
-      return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading applications" />;
+      return error ? <ErrorView error={error} retry={refetch} /> : <CardGridSkeleton label="Loading applications" count={4} className="sm:grid-cols-2" />;
     }
     if (total === 0) {
       return (

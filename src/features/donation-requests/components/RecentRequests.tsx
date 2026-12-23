@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, ClipboardPlus } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
-import { PageLoader } from "@/components/shared/PageLoader";
+import { TableSkeleton } from "@/components/shared/Skeletons";
 import { useDonationRequests } from "../hooks/useDonationRequests";
 import { RequestTable } from "./RequestTable";
 
@@ -15,7 +15,7 @@ export const RecentRequests = () => {
   const { data, error, refetch } = useDonationRequests("my", { page: 1, limit: RECENT_COUNT });
 
   if (!data) {
-    return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading your requests" />;
+    return error ? <ErrorView error={error} retry={refetch} /> : <TableSkeleton label="Loading your requests" count={RECENT_COUNT} />;
   }
 
   if (data.data.length === 0) {

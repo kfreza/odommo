@@ -15,7 +15,7 @@ export const HeroSection = () => {
     <section className="cs_hero">
       <div className="cs_container grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
         {/* Copy */}
-        <div className="text-center lg:text-left">
+        <div className="cs_rise text-center lg:text-left">
           <span className="cs_section_eyebrow">
             <HeartPulse className="size-3.5" /> {siteConfig.tagline}
           </span>
@@ -47,7 +47,7 @@ export const HeroSection = () => {
         </div>
 
         {/* Illustration: an example request card */}
-        <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
+        <div className="cs_rise relative mx-auto w-full max-w-md [animation-delay:150ms]" aria-hidden="true">
           <div className="cs_hero_glow" />
 
           <div className="cs_hero_card">
@@ -72,12 +72,12 @@ export const HeroSection = () => {
             </ul>
 
             <div className="mt-6 h-2 overflow-hidden rounded-full bg-(--cs_muted_bg)">
-              <div className="h-full w-2/3 rounded-full bg-(--cs_primary_color)" />
+              <div className="cs_grow h-full w-2/3 rounded-full bg-(--cs_primary_color)" />
             </div>
             <p className="mt-2 text-xs">A donor is on the way</p>
           </div>
 
-          <div className="cs_hero_badge">
+          <div className="cs_hero_badge cs_float">
             <span className="flex size-9 items-center justify-center rounded-full bg-green-100 text-(--cs_success_color)">
               <CircleCheck className="size-5" />
             </span>

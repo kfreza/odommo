@@ -346,6 +346,24 @@
     @apply rounded-bl-md bg-(--cs_muted_bg) text-(--cs_heading_color);
   }
 
+  /* Entrance and idle motion */
+  .cs_rise {
+    animation: cs_rise 0.6s ease-out both;
+  }
+
+  .cs_grow {
+    animation: cs_grow 1.2s 0.4s ease-out both;
+    transform-origin: left;
+  }
+
+  .cs_float {
+    animation: cs_float 4s ease-in-out infinite;
+  }
+
+  .cs_skeleton {
+    @apply animate-pulse rounded-lg bg-(--cs_muted_bg) motion-reduce:animate-none;
+  }
+
   .cs_card {
     @apply flex h-full flex-col rounded-2xl border border-(--cs_border_color) bg-(--cs_card_color) p-6 shadow-sm transition-shadow duration-200 hover:shadow-md;
   }
@@ -380,8 +398,30 @@
   }
 }
 
+@keyframes cs_rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes cs_grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes cs_float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cs_loader_drop {
+  .cs_loader_drop,
+  .cs_rise,
+  .cs_grow,
+  .cs_float {
     animation: none;
   }
 }

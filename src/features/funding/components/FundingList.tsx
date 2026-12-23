@@ -3,8 +3,8 @@
 import { HandCoins } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
-import { PageLoader } from "@/components/shared/PageLoader";
 import { Pagination } from "@/components/shared/Pagination";
+import { TableSkeleton } from "@/components/shared/Skeletons";
 import { useLastPageRedirect, useListParams } from "@/hooks/useListParams";
 import { formatTimestamp } from "@/lib/date";
 import { formatTaka } from "@/lib/format";
@@ -23,7 +23,7 @@ export const FundingList = () => {
   useLastPageRedirect(!isPlaceholderData && total > 0 && page > totalPages, getHref({ page: totalPages }));
 
   if (!data) {
-    return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading funds" />;
+    return error ? <ErrorView error={error} retry={refetch} /> : <TableSkeleton label="Loading funds" />;
   }
 
   if (total === 0) {

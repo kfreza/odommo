@@ -6,8 +6,8 @@ import { FileDown, LoaderCircle, SearchX } from "lucide-react";
 import { toast } from "sonner";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
-import { PageLoader } from "@/components/shared/PageLoader";
 import { Pagination } from "@/components/shared/Pagination";
+import { CardGridSkeleton } from "@/components/shared/Skeletons";
 import { useLastPageRedirect } from "@/hooks/useListParams";
 import { getErrorMessage } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,7 @@ export const DonorResults = ({ search, page, getHref }: DonorResultsProps) => {
   useLastPageRedirect(!isPlaceholderData && total > 0 && page > totalPages, getHref(totalPages));
 
   if (!data) {
-    return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Looking for donors" />;
+    return error ? <ErrorView error={error} retry={refetch} /> : <CardGridSkeleton label="Looking for donors" />;
   }
 
   const area = search.upazila ? `${search.upazila}, ${search.district}` : search.district;
