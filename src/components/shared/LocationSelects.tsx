@@ -18,6 +18,7 @@ type LocationSelectsProps = {
   upazilaLabel?: string;
   // When set, the upazila list starts with this option and choosing it sends "" (any upazila)
   anyUpazilaLabel?: string;
+  disabled?: boolean;
 };
 
 // Radix Select cannot use "" as an item value, so "any" gets its own value
@@ -35,6 +36,7 @@ export const LocationSelects = ({
   districtLabel = "District",
   upazilaLabel = "Upazila",
   anyUpazilaLabel,
+  disabled = false,
 }: LocationSelectsProps) => {
   const upazilas = useMemo(() => getUpazilasByDistrict(district), [district]);
 
@@ -46,7 +48,7 @@ export const LocationSelects = ({
         <Label htmlFor={`${idPrefix}-district`} className="cs_form_label">
           {districtLabel}
         </Label>
-        <Select value={district || undefined} onValueChange={onDistrictChange}>
+        <Select value={district || undefined} onValueChange={onDistrictChange} disabled={disabled}>
           <SelectTrigger id={`${idPrefix}-district`} className={fieldClass} aria-invalid={!!districtError}>
             <SelectValue placeholder="Select district" />
           </SelectTrigger>
@@ -71,7 +73,7 @@ export const LocationSelects = ({
           // With an "any" option the select stays controlled: "" shows as that option
           value={upazila || (anyUpazilaLabel && district ? ANY_UPAZILA : undefined)}
           onValueChange={(value) => onUpazilaChange(value === ANY_UPAZILA ? "" : value)}
-          disabled={!district}
+          disabled={disabled || !district}
         >
           <SelectTrigger id={`${idPrefix}-upazila`} className={fieldClass} aria-invalid={!!upazilaError}>
             <SelectValue placeholder={upazilaPlaceholder} />
