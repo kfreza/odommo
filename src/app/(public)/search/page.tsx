@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { PageLoader } from "@/components/shared/PageLoader";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { DonorSearch, DonorSearchFallback } from "@/features/search/components/DonorSearch";
+import { DonorSearch } from "@/features/search/components/DonorSearch";
 
 export const metadata: Metadata = {
   title: "Search donors",
@@ -18,7 +19,7 @@ const SearchPage = () => {
         />
         <div className="mt-12">
           {/* useSearchParams must sit inside a Suspense boundary */}
-          <Suspense fallback={<DonorSearchFallback />}>
+          <Suspense fallback={<PageLoader label="Loading search" />}>
             <DonorSearch />
           </Suspense>
         </div>

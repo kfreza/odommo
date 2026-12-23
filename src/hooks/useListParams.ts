@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-const parsePage = (value: string | null) => {
+export const parsePage = (value: string | null) => {
   const page = Number(value);
   return Number.isSafeInteger(page) && page >= 1 ? page : 1;
 };
