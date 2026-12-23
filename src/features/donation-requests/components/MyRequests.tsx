@@ -1,36 +1,28 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ClipboardPlus, SearchX } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
 import { PageLoader } from "@/components/shared/PageLoader";
 import { Pagination } from "@/components/shared/Pagination";
 import { STATUS_LABELS } from "@/components/shared/StatusBadge";
+import { StatusFilter } from "@/components/shared/StatusFilter";
+import { DONATION_STATUSES } from "@/constants";
+import { useLastPageRedirect, useListParams } from "@/hooks/useListParams";
 import { cn } from "@/lib/utils";
 import { useMyDonationRequests } from "../hooks/useDonationRequests";
-import { useRequestListParams } from "../hooks/useRequestListParams";
 import { RequestTable } from "./RequestTable";
-import { StatusFilter } from "./StatusFilter";
 
 const PAGE_SIZE = 10;
 
 export const MyRequests = () => {
-  const router = useRouter();
-  const { status, page, getHref } = useRequestListParams();
+  const { status, page, getHref } = useListParams(DONATION_STATUSES);
   const { data, error, refetch, isPlaceholderData } = useMyDonationRequests({ status, page, limit: PAGE_SIZE });
 
   const total = data?.meta?.total ?? 0;
   const totalPages = data?.meta?.totalPages ?? 0;
-
-  // Happens after deleting the only request on the last page, or with a made-up page number in the URL
-  const isPastLastPage = !isPlaceholderData && total > 0 && page > totalPages;
-  const lastPageHref = getHref({ status, page: totalPages });
-  useEffect(() => {
-    if (isPastLastPage) router.replace(lastPageHref);
-  }, [isPastLastPage, lastPageHref, router]);
+  useLastPageRedirect(!isPlaceholderData && total > 0 && page > totalPages, getHref({ status, page: totalPages }));
 
   const renderList = () => {
     if (!data) {
@@ -72,7 +64,7 @@ export const MyRequests = () => {
 
   return (
     <>
-      <StatusFilter status={status} getHref={getHref} />
+      <StatusFilter statuses={DONATION_STATUSES} labels={STATUS_LABELS} selected={status} getHref={getHref} />
       {renderList()}
     </>
   );

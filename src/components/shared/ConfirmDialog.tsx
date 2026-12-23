@@ -12,8 +12,10 @@ import {
 } from "@/components/ui/alert-dialog";
 
 type ConfirmDialogProps = {
-  // The button that opens the dialog
-  trigger: ReactNode;
+  // The button that opens the dialog. Leave it out and pass open/onOpenChange to open it from elsewhere, like a menu.
+  trigger?: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   title: string;
   description: string;
   confirmLabel: string;
@@ -25,14 +27,22 @@ type ConfirmDialogProps = {
 // Asks before something that cannot be undone
 export const ConfirmDialog = ({
   trigger,
+  open,
+  onOpenChange,
   title,
   description,
   confirmLabel,
   cancelLabel = "Go back",
   onConfirm,
 }: ConfirmDialogProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [innerOpen, setInnerOpen] = useState(false);
   const [isWorking, setIsWorking] = useState(false);
+
+  const isOpen = open ?? innerOpen;
+  const setIsOpen = (next: boolean) => {
+    setInnerOpen(next);
+    onOpenChange?.(next);
+  };
 
   const handleConfirm = async () => {
     setIsWorking(true);
@@ -43,8 +53,8 @@ export const ConfirmDialog = ({
 
   return (
     // While working, Escape does not close the dialog
-    <AlertDialog open={isOpen} onOpenChange={(open) => !isWorking && setIsOpen(open)}>
-      <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
+    <AlertDialog open={isOpen} onOpenChange={(next) => !isWorking && setIsOpen(next)}>
+      {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
       <AlertDialogContent className="rounded-2xl p-6">
         <AlertDialogHeader className="place-items-start text-left">
           <AlertDialogTitle className="text-lg font-semibold text-(--cs_heading_color)">{title}</AlertDialogTitle>

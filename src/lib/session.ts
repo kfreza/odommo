@@ -43,3 +43,11 @@ export const requireSession = async (): Promise<SessionUser> => {
   }
   return user;
 };
+
+// For pages only some roles may open; everyone else goes to their dashboard home.
+// The Express API checks the role again for every request.
+export const requireRole = async (...roles: Role[]): Promise<SessionUser> => {
+  const user = await requireSession();
+  if (!roles.includes(user.role)) redirect("/dashboard");
+  return user;
+};
