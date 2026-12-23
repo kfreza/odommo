@@ -11,14 +11,22 @@ import { StatusFilter } from "@/components/shared/StatusFilter";
 import { DONATION_STATUSES } from "@/constants";
 import { useLastPageRedirect, useListParams } from "@/hooks/useListParams";
 import { cn } from "@/lib/utils";
-import { useMyDonationRequests } from "../hooks/useDonationRequests";
+import type { RequestScope } from "../donation-requests.api";
+import { useDonationRequests } from "../hooks/useDonationRequests";
 import { RequestTable } from "./RequestTable";
 
 const PAGE_SIZE = 10;
 
-export const MyRequests = () => {
+type RequestListProps = {
+  scope: RequestScope;
+  // Edit and delete; without it only the status can be changed
+  canManage: boolean;
+};
+
+// Filtered, paged list for the "my requests" and "all requests" pages
+export const RequestList = ({ scope, canManage }: RequestListProps) => {
   const { status, page, getHref } = useListParams(DONATION_STATUSES);
-  const { data, error, refetch, isPlaceholderData } = useMyDonationRequests({ status, page, limit: PAGE_SIZE });
+  const { data, error, refetch, isPlaceholderData } = useDonationRequests(scope, { status, page, limit: PAGE_SIZE });
 
   const total = data?.meta?.total ?? 0;
   const totalPages = data?.meta?.totalPages ?? 0;
@@ -26,14 +34,23 @@ export const MyRequests = () => {
 
   const renderList = () => {
     if (!data) {
-      return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading your requests" />;
+      return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading requests" />;
     }
     if (total === 0 && status) {
       return (
         <Notice
           icon={SearchX}
           title={`No ${STATUS_LABELS[status].toLowerCase()} requests`}
-          message="You have no requests with this status. Try another filter."
+          message="Nothing has this status right now. Try another filter."
+        />
+      );
+    }
+    if (total === 0 && scope === "all") {
+      return (
+        <Notice
+          icon={ClipboardPlus}
+          title="No donation requests yet"
+          message="Requests from every user will appear here."
         />
       );
     }
@@ -56,7 +73,7 @@ export const MyRequests = () => {
         <p className="mb-3 text-sm">
           {total} {total === 1 ? "request" : "requests"}
         </p>
-        <RequestTable requests={data.data} canManage />
+        <RequestTable requests={data.data} canManage={canManage} />
         <Pagination page={page} totalPages={totalPages} getHref={(next) => getHref({ status, page: next })} />
       </div>
     );

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { NoAccess } from "@/components/shared/NoAccess";
 import { AllUsers } from "@/features/users/components/AllUsers";
-import { requireRole } from "@/lib/session";
+import { requireSession } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "All users",
 };
 
 const AllUsersPage = async () => {
-  const user = await requireRole("admin");
+  const user = await requireSession();
+  if (user.role !== "admin") return <NoAccess />;
 
   return (
     <>

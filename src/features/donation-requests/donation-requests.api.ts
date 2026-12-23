@@ -5,11 +5,15 @@ import type { DonationRequest } from "./donation-requests.types";
 
 const BASE_PATH = "/donation-requests";
 
+// "my": the logged-in user's own requests. "all": everyone's, for admins and volunteers only.
+export type RequestScope = "my" | "all";
+
 export type DonationRequestListParams = { status?: DonationStatus; page?: number; limit?: number };
 
 // Returns the whole response, because lists also need `meta` for the page numbers
-export const getMyDonationRequests = async (params: DonationRequestListParams) => {
-  const response = await apiClient.get<ApiResponse<DonationRequest[]>>(`${BASE_PATH}/my`, { params });
+export const getDonationRequests = async (scope: RequestScope, params: DonationRequestListParams) => {
+  const path = scope === "my" ? `${BASE_PATH}/my` : BASE_PATH;
+  const response = await apiClient.get<ApiResponse<DonationRequest[]>>(path, { params });
   return response.data;
 };
 

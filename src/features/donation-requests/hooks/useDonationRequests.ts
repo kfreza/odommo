@@ -3,20 +3,21 @@ import {
   createDonationRequest,
   deleteDonationRequest,
   getDonationRequest,
-  getMyDonationRequests,
+  getDonationRequests,
   updateDonationRequest,
   updateDonationStatus,
   type DonationRequestListParams,
+  type RequestScope,
 } from "../donation-requests.api";
 import type { DonationRequestFormValues } from "../donation-requests.schema";
 
 // Every key starts with "donation-requests", so one invalidate call refreshes all lists and details
 const REQUESTS_KEY = ["donation-requests"];
 
-export const useMyDonationRequests = (params: DonationRequestListParams) =>
+export const useDonationRequests = (scope: RequestScope, params: DonationRequestListParams) =>
   useQuery({
-    queryKey: [...REQUESTS_KEY, "my", params],
-    queryFn: () => getMyDonationRequests(params),
+    queryKey: [...REQUESTS_KEY, scope, params],
+    queryFn: () => getDonationRequests(scope, params),
     placeholderData: keepPreviousData, // keeps the current page on screen while the next one loads
   });
 

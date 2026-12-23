@@ -22,7 +22,8 @@ export const BloodGroupSelect = ({
   placeholder = "Select blood group",
 }: BloodGroupSelectProps) => {
   return (
-    <Select value={value || undefined} onValueChange={(next) => onChange(next as BloodGroup)} disabled={disabled}>
+    // "" (not undefined) is what makes Radix show the placeholder again after a reset
+    <Select value={value ?? ""} onValueChange={(next) => onChange(next as BloodGroup)} disabled={disabled}>
       <SelectTrigger id={id} className={fieldClass} aria-invalid={invalid}>
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>

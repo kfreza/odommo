@@ -5,14 +5,14 @@ import { ArrowRight, ClipboardPlus } from "lucide-react";
 import { ErrorView } from "@/components/shared/ErrorView";
 import { Notice } from "@/components/shared/Notice";
 import { PageLoader } from "@/components/shared/PageLoader";
-import { useMyDonationRequests } from "../hooks/useDonationRequests";
+import { useDonationRequests } from "../hooks/useDonationRequests";
 import { RequestTable } from "./RequestTable";
 
 const RECENT_COUNT = 3;
 
 // The user's three newest requests on the dashboard home
 export const RecentRequests = () => {
-  const { data, error, refetch } = useMyDonationRequests({ page: 1, limit: RECENT_COUNT });
+  const { data, error, refetch } = useDonationRequests("my", { page: 1, limit: RECENT_COUNT });
 
   if (!data) {
     return error ? <ErrorView error={error} retry={refetch} /> : <PageLoader label="Loading your requests" />;

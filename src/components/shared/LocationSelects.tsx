@@ -48,7 +48,7 @@ export const LocationSelects = ({
         <Label htmlFor={`${idPrefix}-district`} className="cs_form_label">
           {districtLabel}
         </Label>
-        <Select value={district || undefined} onValueChange={onDistrictChange} disabled={disabled}>
+        <Select value={district} onValueChange={onDistrictChange} disabled={disabled}>
           <SelectTrigger id={`${idPrefix}-district`} className={fieldClass} aria-invalid={!!districtError}>
             <SelectValue placeholder="Select district" />
           </SelectTrigger>
@@ -71,7 +71,7 @@ export const LocationSelects = ({
         <Select
           key={district}
           // With an "any" option the select stays controlled: "" shows as that option
-          value={upazila || (anyUpazilaLabel && district ? ANY_UPAZILA : undefined)}
+          value={upazila || (anyUpazilaLabel && district ? ANY_UPAZILA : "")}
           onValueChange={(value) => onUpazilaChange(value === ANY_UPAZILA ? "" : value)}
           disabled={disabled || !district}
         >

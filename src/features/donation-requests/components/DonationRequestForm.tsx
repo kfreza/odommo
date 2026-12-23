@@ -53,6 +53,7 @@ export const DonationRequestForm = ({
     control,
     handleSubmit,
     setValue,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<DonationRequestFormValues>({
     resolver: zodResolver(getDonationRequestSchema(request)),
@@ -64,6 +65,8 @@ export const DonationRequestForm = ({
   const onSubmit = async (values: DonationRequestFormValues) => {
     try {
       await onSave(values);
+      // Next.js keeps recently visited pages alive, so without this the next new request would start with the old text
+      if (!request) reset(getDefaultValues());
     } catch (error) {
       toast.error(getErrorMessage(error));
     }
