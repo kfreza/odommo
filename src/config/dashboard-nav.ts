@@ -5,6 +5,7 @@ import {
   Droplets,
   HandHeart,
   LayoutDashboard,
+  Search,
   UserRound,
   Users,
   type LucideIcon,
@@ -20,12 +21,14 @@ export type DashboardNavItem = {
 
 const ALL_ROLES: Role[] = ["donor", "volunteer", "admin"];
 
-// Every dashboard link and who can see it. Routes follow the assignment.
+// Every dashboard link and who can see it. Dashboard routes follow the assignment.
 export const dashboardNavItems: DashboardNavItem[] = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, roles: ALL_ROLES },
   { label: "My profile", href: "/dashboard/profile", icon: UserRound, roles: ALL_ROLES },
   { label: "My donation requests", href: "/dashboard/my-donation-requests", icon: ClipboardList, roles: ALL_ROLES },
   { label: "Create request", href: "/dashboard/create-donation-request", icon: ClipboardPlus, roles: ALL_ROLES },
+  // Public page: donors have no other way from the dashboard to requests they can donate to
+  { label: "Find requests", href: "/donation-requests", icon: Search, roles: ["donor"] },
   { label: "Become a volunteer", href: "/dashboard/become-volunteer", icon: HandHeart, roles: ["donor"] },
   { label: "All users", href: "/dashboard/all-users", icon: Users, roles: ["admin"] },
   {
