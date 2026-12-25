@@ -6,6 +6,16 @@
 - **Server repository:** https://github.com/kfreza/odommo-server
 - **Live API:** https://odommo-blood-server.vercel.app
 
+## Test accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@odommo.test` | `Admin@123` |
+| Volunteer | `volunteer@odommo.test` | `Volunteer@123` |
+| Donor | `donor@odommo.test` | `Donor@123` |
+
+To try a payment, use Stripe's test card `4242 4242 4242 4242` with any future expiry date and any CVC.
+
 ## Purpose
 
 When someone needs blood, families often search for a donor through phone calls and social media posts. Odommo puts it in one place: people post a request with the hospital, date and urgency, donors nearby offer to help, and volunteers and admins keep everything moving.
@@ -77,6 +87,7 @@ When someone needs blood, families often search for a donor through phone calls 
 | `radix-ui`, `shadcn`, `class-variance-authority`, `cn`, `tw-animate-css` | UI components |
 | `lucide-react`, `react-icons` | Icons |
 | `sonner`, `next-themes` | Notifications |
+| `tsx` | Running the seed script (development only) |
 
 Styling uses Tailwind CSS 4, and everything is written in TypeScript.
 
@@ -108,11 +119,12 @@ Open http://localhost:3000.
 | `NEXT_PUBLIC_API_URL` | The server's address, without a slash at the end |
 | `NEXT_PUBLIC_IMGBB_API_KEY` | For profile photos |
 
-New accounts are donors. To make the first admin, set `role` to `admin` for that user in the database; after that, admins can change roles on the All users page.
+New accounts are donors. Run `npm run seed:users` to create the test accounts above in the database from `.env.local`; it is safe to run again. Admins can then change roles on the All users page.
 
 ## Project structure
 
 ```text
+scripts/          Creates the test accounts
 src/
 ├── app/          Pages and API routes
 ├── features/     One folder per feature: components, hooks, API calls, validation
