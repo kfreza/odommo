@@ -31,7 +31,7 @@ When someone needs blood, families often search for a donor through phone calls 
 **For donors**
 - Register with a photo, blood group and location
 - Create, edit, delete and follow donation requests, each marked normal, urgent or critical
-- Offer to donate to someone else's request
+- Offer to donate to someone else's request, and follow it on the My donations page
 - Save the last donation date and see when it is possible to donate again
 - Give funds with Stripe Checkout and see everyone's contributions
 - Apply to become a volunteer
@@ -63,6 +63,7 @@ When someone needs blood, families often search for a donor through phone calls 
 | Dashboard home | `/dashboard` | Logged in (statistics for admins and volunteers) |
 | Profile | `/dashboard/profile` | Logged in |
 | My requests | `/dashboard/my-donation-requests` | Logged in |
+| My donations | `/dashboard/my-donations` | Logged in |
 | Create request | `/dashboard/create-donation-request` | Logged in, not blocked |
 | Edit request | `/dashboard/edit-donation-request/[id]` | Owner, admin |
 | Become a volunteer | `/dashboard/become-volunteer` | Donor |
