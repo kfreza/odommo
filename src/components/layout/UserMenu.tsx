@@ -26,7 +26,7 @@ export const UserMenu = ({ user }: UserMenuProps) => {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="cursor-pointer rounded-full ring-2 ring-(--cs_border_color) transition hover:ring-(--cs_primary_color) focus-visible:ring-(--cs_primary_color) focus-visible:outline-none"
+          className="flex cursor-pointer rounded-full ring-2 ring-(--cs_border_color) transition hover:ring-(--cs_primary_color) focus-visible:ring-(--cs_primary_color) focus-visible:outline-none"
           aria-label="Open user menu"
         >
           <UserAvatar name={user.name} image={user.image} />
